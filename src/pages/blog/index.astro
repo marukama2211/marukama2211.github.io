@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import PostCard from '../../components/PostCard.astro';
+import Layout from '../../layouts/Layout.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<Layout title="Blog — marukama" description="ものづくりや日々の発見を綴るブログ。" activeNav="blog">
+	<section class="blog-heading">
+		<p class="eyebrow">NOTES & JOURNAL</p>
+		<h1>Blog<span>.</span></h1>
+		<p>開発の記録、学んだこと、日々のあれこれ。</p>
+	</section>
+
+	<section class="posts" aria-label="記事一覧">
+		{posts.length > 0 ? (
+			posts.map((post) => <PostCard post={post} />)
+		) : (
+			<p class="empty-state">記事を準備しています。</p>
+		)}
+	</section>
+</Layout>
+
+<style>
+	.blog-heading {
+		padding: clamp(4rem, 10vw, 7rem) clamp(1.5rem, 7vw, 6rem) 3rem;
+	}
+
+	.eyebrow {
+		margin: 0;
+		color: var(--accent-dark);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.13em;
+	}
+
+	h1 {
+		margin: 0.6rem 0;
+		font-size: clamp(3.5rem, 10vw, 7rem);
+		font-weight: 600;
+		letter-spacing: -0.09em;
+		line-height: 1;
+	}
+
+	h1 span {
+		color: var(--accent-dark);
+	}
+
+.blog-heading > p:last-child {
+		margin: 1rem 0 0;
+		color: var(--muted);
+	}
+
+	.posts {
+		padding-inline: clamp(1.5rem, 7vw, 6rem);
+	}
+
+	.empty-state {
+		padding: 2rem 0;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+	}
+</style>
