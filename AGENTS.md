@@ -29,6 +29,12 @@
 - Ask before starting affected work only when requirements have materially different interpretations, existing data/files/configuration could be deleted or substantially damaged, or essential information is unavailable in the project (such as credentials, environment variables, or an external specification).
 - Do not ask about naming, minor refactors, established style, or requirements inferable from context or existing files. When clarification is necessary, ask at most three concise questions at once and offer concrete options with a recommendation where practical.
 
+## Failed-attempt limit
+
+- Track unsuccessful attempts for each active goal across turns and handoffs. Count an attempt whenever an approach fails to achieve the goal; changing code or approach still counts, and a different error does not reset the count.
+- After three unsuccessful attempts for the same goal, stop before making a fourth attempt. Report what was tried and what failed, then wait for a new human instruction.
+- Reset the count only when the goal is achieved or a new instruction is received from a human. Preserve the count in `HANDOVER.md` when handing the goal off.
+
 ## Astro architecture
 
 - Astro is the required framework. Put routes in `src/pages/`, shared structure in `src/layouts/`, and reusable UI in focused `.astro` components under `src/components/`.
