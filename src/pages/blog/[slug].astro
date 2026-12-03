@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import PageTitle from '../../components/PageTitle.astro';
 import Layout from '../../layouts/Layout.astro';
 
 export async function getStaticPaths() {
@@ -16,7 +17,8 @@ const { Content } = await render(post);
 const date = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long' }).format(post.data.pubDate);
 ---
 
-<Layout title={`${post.data.title} — marukama`} description={post.data.description} activeNav="blog">
+<Layout title={post.data.title} description={post.data.description} activeNav="blog">
+	<PageTitle title="Blog" />
 	<article class="article">
 		<a class="back-link" href="/blog/">← 記事一覧へ戻る</a>
 		<header class="article__header">
@@ -28,7 +30,7 @@ const date = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long' }).format(post
 					</ul>
 				)}
 			</div>
-			<h1>{post.data.title}</h1>
+			<h2>{post.data.title}</h2>
 			<p>{post.data.description}</p>
 		</header>
 		<div class="article__body"><Content /></div>
@@ -77,8 +79,9 @@ const date = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long' }).format(post
 		color: var(--accent-dark);
 	}
 
-	h1 {
+	.article__header > h2 {
 		margin: 1rem 0 0.8rem;
+		font-family: var(--font-display);
 		font-size: clamp(2.2rem, 7vw, 4.3rem);
 		font-weight: 600;
 		letter-spacing: -0.07em;

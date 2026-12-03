@@ -1,11 +1,15 @@
 ---
+import { Font } from 'astro:assets';
+import { SITE_TITLE } from '../consts';
+
 interface Props {
-	title: string;
+	title?: string;
 	description: string;
 	activeNav?: 'home' | 'blog';
 }
 
 const { title, description, activeNav } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 ---
 
 <!doctype html>
@@ -14,21 +18,24 @@ const { title, description, activeNav } = Astro.props;
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
+		<Font cssVariable="--font-montserrat" preload />
+		<Font cssVariable="--font-dm-sans" />
+		<Font cssVariable="--font-noto-sans-jp" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
+		<title>{pageTitle}</title>
 	</head>
 	<body>
 		<div class="site-shell">
 			<header class="site-header">
 				<a class="site-brand" href="/" aria-label="ホーム">
 					<span class="site-brand__mark" aria-hidden="true">m.</span>
-					<span>marukama</span>
+					<span>{SITE_TITLE}</span>
 				</a>
 				<nav aria-label="メインナビゲーション">
-					<a href="/" class:active={activeNav === 'home'} aria-current={activeNav === 'home' ? 'page' : undefined}>Home</a>
-					<a href="/blog/" class:active={activeNav === 'blog'} aria-current={activeNav === 'blog' ? 'page' : undefined}>Blog</a>
+					<a href="/" class:list={{ active: activeNav === 'home' }} aria-current={activeNav === 'home' ? 'page' : undefined}>Home</a>
+					<a href="/blog/" class:list={{ active: activeNav === 'blog' }} aria-current={activeNav === 'blog' ? 'page' : undefined}>Blog</a>
 				</nav>
 			</header>
 			<main id="main-content"><slot /></main>
@@ -41,21 +48,19 @@ const { title, description, activeNav } = Astro.props;
 </html>
 
 <style is:global>
-	@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
-
 	:root {
-		font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+		font-family: var(--font-dm-sans), var(--font-noto-sans-jp), sans-serif;
 		color: #202a26;
 		background: #f7f8f4;
 		font-synthesis: none;
 		text-rendering: optimizeLegibility;
-		--paper: #fff;
+		--site-header-height: 5.5rem;
 		--ink: #202a26;
 		--muted: #69746e;
 		--line: #dce3dd;
 		--accent: #c3ed83;
 		--accent-dark: #43672c;
-		--font-display: 'DM Sans', 'Noto Sans JP', sans-serif;
+		--font-display: var(--font-montserrat), var(--font-noto-sans-jp), sans-serif;
 	}
 
 	* {
@@ -89,7 +94,7 @@ const { title, description, activeNav } = Astro.props;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		min-height: 5.5rem;
+		height: var(--site-header-height);
 		border-bottom: 1px solid var(--line);
 	}
 
@@ -100,6 +105,7 @@ const { title, description, activeNav } = Astro.props;
 		font-size: 0.95rem;
 		font-weight: 700;
 		letter-spacing: -0.04em;
+		font-family: var(--font-display);
 		text-decoration: none;
 	}
 
@@ -165,12 +171,12 @@ const { title, description, activeNav } = Astro.props;
 	}
 
 	@media (max-width: 600px) {
-		.site-shell {
-			width: min(100% - 2rem, 1080px);
+		:root {
+			--site-header-height: 4.5rem;
 		}
 
-		.site-header {
-			min-height: 4.5rem;
+		.site-shell {
+			width: min(100% - 2rem, 1080px);
 		}
 
 		.site-header nav {
