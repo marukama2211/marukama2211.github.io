@@ -25,11 +25,15 @@
 - Write and maintain the README, project documentation, plans, issue and pull request titles and descriptions, review comments, commit messages, and source code comments in Japanese. When editing an existing document, keep edited human-facing text in Japanese and translate relevant existing text when the task calls for updating that content.
 - Keep programming language syntax, identifiers, filenames, URLs, commands, dependency names, and standard technical terms in their conventional form. This rule applies to explanatory text, not code tokens or wording required by an external interface or specification.
 
-## User decisions before implementation
+## Instruction interpretation and clarification
 
-- Before coding, inspect the request and repository. Ask the user about unresolved product decisions that could materially change the result, such as the goal, intended audience, user-visible behavior, content or copy, visual direction, data sources, privacy expectations, or acceptance criteria.
-- Do not ask the user to decide details that can be discovered from the repository or current official documentation, or routine implementation choices with low impact. Choose a reasonable, reversible approach for those and state material assumptions.
-- When clarification is needed, ask concise questions with concrete options where useful. Do not implement work that depends on an unresolved high-impact decision; continue any independent work that does not depend on the answer.
+- Proceed without asking when the request's intent is clear and the existing codebase or project conventions provide a reasonable implementation path.
+- Pause before starting affected implementation work and ask the user only when at least one of these applies:
+  1. The requirements have multiple plausible interpretations and choosing between them would materially change the design or behavior.
+  2. The work could delete or substantially damage existing data, files, or configuration.
+  3. Required information is unavailable in the project, such as an API key, environment variable, or external specification.
+- Do not ask the user to decide variable or function names, minor refactors, or implementation details that should follow existing code style. Do not ask about requirements that can be inferred from context, `README.md`, or other existing files.
+- When clarification is necessary, pause the dependent work and ask no more than three questions at once. Prefer concrete alternatives such as "Option A / Option B (recommended)" when practical.
 
 ## Astro architecture requirements
 
