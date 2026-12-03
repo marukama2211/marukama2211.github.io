@@ -11,6 +11,14 @@
 - Use Git to manage work and review the diff. When the task is complete and the working tree is ready, create focused commits. Never include unrelated or pre-existing changes in a commit.
 - Never merge `ai-work` into `main` or update `main` on the developer's behalf. The developer must lead the final merge into `main`. Do not push branches or open pull requests unless explicitly requested.
 
+## Handoffs and project notes
+
+- Before ending a session, commit the task's changes on `ai-work` unless the user explicitly asks to wait or not commit. Write commit messages in Japanese and state both what was completed and what remains; explicitly say when no tasks remain.
+- When handing work off, inspect the relevant Git history, pull requests when available, and the branch diff against `main`. Summarize the current state, completed work, remaining work, and relevant constraints.
+- If work is stopped with an incomplete implementation, add a nearby `TODO:` comment explaining the intended next step wherever the file format supports comments. Remove the comment when that work is completed.
+- Keep `AGENTS.md` and `README.md` focused on durable project information: rules, technology stack, directory structure, shared prohibitions, and high-level goals or achievement status. Do not use them as progress logs, and keep them concise.
+- For a substantial design plan or research result, a cross-agent context handoff, or an intermediate state of a large implementation, create `HANDOVER.md`. Record the plan or findings, current implementation state, unresolved conflicts, and workarounds. Delete `HANDOVER.md` only after the task is complete and merged into `main`.
+
 ## Language
 
 - Use Japanese for all communication with the user and all human-facing project documentation and management text unless the user requests another language. The user has explicitly requested that `AGENTS.md` be written entirely in English.
