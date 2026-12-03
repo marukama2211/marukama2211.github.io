@@ -9,10 +9,12 @@
 - Synchronize with `main` only when starting work by creating or switching to `ai-work`: create a missing `ai-work` from `main`; when switching to an existing `ai-work`, merge `main` into it. If already on `ai-work`, do not merge `main` again during ongoing work.
 - If the user explicitly requests redoing all changes, verify that the current branch is `ai-work`, then run `git reset --hard main`. Do not use this reset for partial rework.
 - Before ending a session, commit task changes on `ai-work` unless the user asks not to. Keep commits focused, exclude unrelated or pre-existing changes, and write Japanese commit messages that state completed work and remaining tasks (or that none remain). Inspect the diff before committing.
+- After committing, push `ai-work` and create a pull request targeting `main`. Generate a Japanese PR title and description from the changes being submitted, with a summary and itemized change list. If an open PR already exists from `ai-work` to `main`, reuse it and update its title and description to reflect the submitted changes.
+- If `gh` or authenticated GitHub access is unavailable, skip push and PR creation without treating it as an implementation error. Include the generated PR title and change summary in the final report instead.
 - For handoffs, inspect relevant Git history, pull requests when available, and the branch diff against `main`. Summarize completed work, current state, remaining tasks, and constraints.
 - If stopping with incomplete implementation, add a nearby `TODO:` comment explaining the next step wherever the file format supports comments; remove it when resolved.
 - Keep `AGENTS.md` and `README.md` concise and limited to durable project information. Do not use them as progress logs. For substantial design plans or research, cross-agent context handoffs, or large implementation work in progress, use `HANDOVER.md` to record findings, current state, conflicts, and workarounds. Delete it only after the task is complete and merged into `main`.
-- Never merge `ai-work` into `main`, update `main`, push branches, or open pull requests unless explicitly requested. The developer leads the final merge into `main`.
+- Never merge `ai-work` into `main` or update `main` on the developer's behalf. The developer leads the final merge into `main`.
 
 ## Language
 
