@@ -15,9 +15,9 @@
 
 ## Development commands
 
-- When working in a local coding-agent session on `ai-work`, ensure the Astro development server is running before continuing with the task. Check its status first and reuse it if it is already running; otherwise start it in the background with `npm run dev -- --background`. Never start it in the foreground. Report the server URL to the user, then continue the work while leaving the server available for the user's review.
+- After switching to `ai-work` for a task, start the Astro development server once in the background with `npm run dev -- --background`, or reuse it if it is already running. Leave it running for the user's preview. Do not restart it during the task unless the changed file requires a restart according to project configuration or the relevant official Astro documentation. The server is for preview, not change verification. Never start it in the foreground.
 - For Figma-specific work, use the preview provided by Figma instead of requiring the Astro development server.
-- Restart the background development server after editing a file only when the project or the latest relevant official documentation explicitly indicates that the change requires a restart. Check the server status and use Astro's background-server commands to stop and restart it; do not restart for changes handled by hot module replacement.
+- For a required restart, use Astro's background-server commands to stop and restart the server; do not restart for changes handled by hot module replacement.
 - For changes that affect the site build, completion requires a successful `npm run build`. `AGENTS.md`, `README.md`, and other files that do not affect the build are exempt. Use only `npm run build` for build verification; no test or lint scripts are configured in `package.json`.
 
 ## Git workflow
