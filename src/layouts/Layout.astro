@@ -27,7 +27,7 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 		<title>{pageTitle}</title>
 	</head>
 	<body>
-		<div class="site-shell">
+		<div class="site-shell" id="page-top">
 			<header class="site-header">
 				<a class="site-brand" href="/" aria-label="ホーム">
 					<span class="site-brand__mark" aria-hidden="true">m.</span>
@@ -41,7 +41,7 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 			<main id="main-content"><slot /></main>
 			<footer class="site-footer">
 				<p>つくること、考えること、その記録。</p>
-				<a href="#main-content">ページの先頭へ ↑</a>
+				<a href="#page-top">ページの先頭へ ↑</a>
 			</footer>
 		</div>
 	</body>
