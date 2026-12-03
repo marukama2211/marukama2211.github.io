@@ -10,9 +10,11 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 ## Git workflow
 
-- Do project work on a dedicated task branch; do not make task changes directly on `main`. Before editing, inspect the current branch and working tree, preserve any existing user changes, and create or switch to an appropriate task branch when needed.
-- Use Git throughout the task to review and manage the change. Keep changes scoped to the task, inspect the diff before finishing, and create clear, focused commits when the task is complete and the working tree is ready. Do not include unrelated or pre-existing changes in a commit.
-- Never merge a task branch into `main` or otherwise update `main` on the developer's behalf. The developer must lead and perform the final merge into `main`. Leave completed work on its task branch and report its name and commit status. Do not push branches or open pull requests unless the developer explicitly requests that action.
+- 変更前に現在のブランチと作業ツリーを確認し、既存のユーザー変更を保持すること。`main` に直接変更を加えず、作業ブランチは常に `ai-work` を使う。
+- `ai-work` が存在しない場合は、コミット済みの作業を引き継げるよう現在のブランチから作成する。すでに存在する場合は `ai-work` に切り替え、作業を続ける前に `main` を `ai-work` にマージする。
+- 全ての変更をやり直すよう明確に依頼された場合は、まず `ai-work` にいることを確認し、そのブランチ上で `git reset --hard main` を実行してから作業をやり直す。このリセットは全変更のやり直しが明示された場合に限る。
+- 作業中はGitで変更を管理し、差分を確認する。作業完了時に作業ツリーが整っていれば、変更を目的ごとに分けてコミットする。無関係な変更や作業開始前から存在する変更をコミットに含めない。
+- `ai-work` から `main` へのマージや、開発者に代わる `main` の更新は行わない。最終的な `main` へのマージは開発者本人が主導する。明示的な依頼がない限り、ブランチのpushやプルリクエストの作成も行わない。
 
 ## Language
 
