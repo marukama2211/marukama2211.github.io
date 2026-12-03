@@ -14,6 +14,12 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - Use Git throughout the task to review and manage the change. Keep changes scoped to the task, inspect the diff before finishing, and create clear, focused commits when the task is complete and the working tree is ready. Do not include unrelated or pre-existing changes in a commit.
 - Never merge a task branch into `main` or otherwise update `main` on the developer's behalf. The developer must lead and perform the final merge into `main`. Leave completed work on its task branch and report its name and commit status. Do not push branches or open pull requests unless the developer explicitly requests that action.
 
+## Language
+
+- Use Japanese for all communication with the user and all human-facing project management or documentation text unless the user explicitly requests another language.
+- Write and maintain `README`, project documentation, plans, issue and pull request titles and descriptions, review comments, commit messages, and comments in source code in Japanese. When editing an existing document, keep the edited human-facing text in Japanese; translate relevant existing text when the task calls for updating that content.
+- Keep programming language syntax, identifiers, filenames, URLs, commands, dependency names, and standard technical terms in their conventional form. This rule applies to explanatory text, not to code tokens or text whose exact wording is required by an external interface or specification.
+
 ## Astro architecture requirements
 
 Astro is the required framework and architectural model for this project. Follow these rules for all implementation work, even when a task does not name Astro explicitly:
