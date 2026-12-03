@@ -1,22 +1,38 @@
-## Development
+## Language and clarification
 
-When starting the dev server, use background mode:
+- Communicate with the user in Japanese unless they explicitly request another response language. English input, pasted errors, logs, code, and documentation are source material; explain them in Japanese.
+- Write human-facing project documentation and management text in Japanese. Keep this file entirely in English. Preserve conventional code syntax, identifiers, filenames, URLs, commands, and technical terms.
+- Proceed when intent is clear and repository conventions provide a reasonable path. Ask before affected work only if requirements have materially different interpretations, existing data/files/configuration could be damaged, or essential information is missing from the project. Do not ask about naming, minor refactors, established style, or inferable requirements. Ask at most three concise questions at once and offer concrete options with a recommendation where practical.
+- Track failed attempts per goal across turns and handoffs. Different approaches or errors still count. After three unsuccessful attempts, stop before a fourth, report what failed, and wait for a new human instruction. Reset only when the goal is achieved or a human gives a new instruction; preserve the count in `HANDOVER.md` when handing off.
 
-```
-astro dev --background
-```
+## Astro architecture
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+- Astro is the required framework. Put routes in `src/pages/`, shared structure in `src/layouts/`, and reusable UI in focused `.astro` components under `src/components/`.
+- Consider componentization for each feature. Reuse or extend a component; extract a coherent responsibility when that improves reuse, clarity, or maintenance. Keep small one-off markup in its parent when extraction adds needless indirection.
+- Prefer server-rendered Astro components, semantic HTML, and CSS. Keep static UI free of browser JavaScript by default. Use content collections for structured content, `src/assets/` for processed assets, and `public/` for unchanged public files. Prefer built-in features and avoid unnecessary dependencies.
+- **Get explicit user approval before implementing an extension or change to the Astro baseline.** This includes new browser-side JavaScript or hydration (`client:*`), UI frameworks, integrations, adapters, rendering/runtime dependencies, or changes to static/SSR/output behavior. A feature request alone is not approval. Explain the need and proposed approach, then wait. Existing approved behavior may be maintained within its current scope; further expansion requires approval.
+- When introducing an Astro API, feature, or pattern not already demonstrated in this project, search the relevant latest official documentation at <https://docs.astro.build/> even for a minor change, and check it against `package.json` and the lockfile. For established in-project patterns, inspect and follow the existing example; search docs as well when behavior is version-sensitive or uncertain. Prefer Astro-recommended design and do not broaden the search beyond the relevant topic.
 
-## Documentation
+## Development commands
 
-Full documentation: https://docs.astro.build
+- When working in a local coding-agent session on `ai-work`, ensure the Astro development server is running before continuing with the task. Check its status first and reuse it if it is already running; otherwise start it in the background with `npm run dev -- --background`. Never start it in the foreground. Report the server URL to the user, then continue the work while leaving the server available for the user's review.
+- For Figma-specific work, use the preview provided by Figma instead of requiring the Astro development server.
+- Restart the background development server after editing a file only when the project or the latest relevant official documentation explicitly indicates that the change requires a restart. Check the server status and use Astro's background-server commands to stop and restart it; do not restart for changes handled by hot module replacement.
+- For changes that affect the site build, completion requires a successful `npm run build`. `AGENTS.md`, `README.md`, and other files that do not affect the build are exempt. Use only `npm run build` for build verification; no test or lint scripts are configured in `package.json`.
 
-Consult these guides before working on related tasks:
+## Git workflow
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- Before work, inspect the branch and working tree and preserve user changes. Use `ai-work` for site implementation and mixed-scope changes; do not edit `main` directly except for the article-only path below.
+- When starting site work, create a missing `ai-work` from `main`, or switch to an existing `ai-work` and merge `main` into it. If already on `ai-work`, do not merge `main` again during ongoing work.
+- **Article-only exception:** This direct-to-`main` path is available only after the blog infrastructure and article directory have been implemented. It applies only when the request is exclusively to add/edit article content or its images, the current branch is already `main` at task start, the working tree is clean, and the final diff contains only article files under the established blog content directory (for example `src/content/blog/`) and article images under its established public image directory (for example `public/images/blog/`). It never applies on `ai-work`, during site implementation, for blog infrastructure, or for mixed changes.
+- For the article-only path, run `npm run build` successfully, stage only the requested eligible article files/images, inspect the staged diff, and commit on `main`. Then run `git pull --rebase`, verify the commits to be pushed still contain only the requested files, and rerun `npm run build` if the rebase changed `HEAD`; push `main` without creating a PR. On build/rebase failure or unavailable Git authentication, stop without force-pushing and report the local changes/commit and remaining action. `gh` is not required for this Git push.
+- Use `git reset --hard main` only when the user explicitly requests resetting **all commits on `ai-work`** back to `main`, after verifying the current branch is `ai-work`. For requests to undo specific work, inspect status, diffs, and history; use `git restore` for requested uncommitted changes and `git revert` for committed changes. Never reconstruct prior content from memory or include unrelated changes.
+- Before ending a session, commit task changes on the applicable branch unless the user asks not to. Keep commits focused and write Japanese messages stating completed work and remaining tasks (or that none remain). Inspect the diff before committing.
+- For the normal `ai-work` workflow, push after committing and create a PR to `main`. Generate a Japanese title and description from the submitted changes, including a summary and itemized change list. If an open `ai-work` → `main` PR exists, preserve its entire existing body and append this task's summary at the end or under an existing AI change-log section; do not duplicate an entry for the same commit. If `gh` or authenticated GitHub access is unavailable, skip push and PR creation without treating it as an implementation error; include the proposed PR title and change summary in the final report.
+- Never merge `ai-work` into `main` or update `main` on the developer's behalf, except for the article-only path above. The developer leads the final merge for all other changes.
+
+## Handoffs and project notes
+
+- For handoffs, inspect relevant Git history, pull requests when available, and the branch diff against `main`; summarize completed work, current state, remaining tasks, and constraints.
+- If stopping with incomplete implementation, add a nearby `TODO:` comment explaining the next step wherever comments are supported, and remove it when resolved.
+- Keep `AGENTS.md` and `README.md` concise and limited to durable project information; do not use them as progress logs. For substantial designs or research, cross-agent handoffs, or large implementation work in progress, use `HANDOVER.md` to record findings, current state, conflicts, and workarounds. Delete it only after the task is complete and merged into `main`.

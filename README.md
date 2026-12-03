@@ -1,46 +1,52 @@
-# Astro Starter Kit: Basics
+# marukama2211.github.io
+
+Astroで構築しているポートフォリオサイトです。作品や活動を紹介し、ブログ記事も掲載することを目指しています。公開先は <https://marukama2211.github.io> です。
+
+## ディレクトリ構成
+
+- `src/pages/`: ページとファイルベースのルート
+- `src/layouts/`: ページ間で共有するレイアウト
+- `src/components/`: 再利用可能なAstroコンポーネント
+- `src/assets/`: ビルド時に処理する画像などの素材
+- `public/`: そのまま公開する静的ファイル
+
+## 開発コマンド
+
+依存パッケージのインストール:
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+ローカルでのサイト確認と本番用ビルドには、次のコマンドを使えます。
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```sh
+npm run dev
+npm run build
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+`npm run dev` は開発者がローカルでサイトを確認するときに、`npm run build` は本番ビルドの確認に使用します。
 
-## 🧞 Commands
+## コーディングエージェントへの依頼
 
-All commands are run from the root of the project, from a terminal:
+依頼内容に応じて、次の情報を伝えると、エージェントが意図を把握しやすくなります。すべての項目を毎回指定する必要はありません。
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- **目的と対象者**: 何を実現したいか、誰が使うものか
+- **期待する動作や内容**: 利用者が何を見たり、できたりするべきか
+- **完了条件**: どの状態になれば依頼が完了か
+- **見た目の参考**: 参考サイト、画像、既存ページ、希望する雰囲気（画面変更がある場合）
+- **制約や範囲**: 対応する画面、必要なデータ、避けたい変更など
 
-## 👀 Want to learn more?
+実装方法やAstroの設計判断まで指定する必要はありません。リポジトリの構成やプロジェクト指示から判断できることはエージェントが確認し、成果に大きく影響する点が曖昧な場合は、実装前に質問します。
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## エージェント作業の進め方
+
+- サイト本体の改修や複数範囲にまたがる作業は `ai-work` で行い、`main` 宛のプルリクエストを作成します。
+- ブログ基盤の実装後、記事の追加・修正と記事用画像だけを変更する依頼に限り、作業開始時に `main` 上で作業ツリーに未コミット変更がなければ、`npm run build` 成功後に対象ファイルだけをコミットし、`git pull --rebase` 後にリベースでHEADが変わった場合は再度ビルドしてから `main` へプッシュできます。対象は確立済みの記事置き場（例: `src/content/blog/`）と記事画像置き場（例: `public/images/blog/`）だけです。`ai-work` でサイト改修中の場合やブログ基盤の実装時には適用せず、通常のプルリクエスト手順を使います。直接公開ではプルリクエストを作成しません。
+- 詳細な開発・Git・引き継ぎルールは [`AGENTS.md`](./AGENTS.md) を参照してください。
+
+## 参考資料
+
+- [Astro公式ドキュメント](https://docs.astro.build/)
+- [Astroのルーティング](https://docs.astro.build/en/guides/routing/)
+- [Astroコンポーネント](https://docs.astro.build/en/basics/astro-components/)
