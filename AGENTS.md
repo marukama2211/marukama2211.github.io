@@ -5,8 +5,8 @@
 
 ## Git workflow
 
-- Before making changes, inspect the current branch and working tree, and preserve existing user changes. Never make task changes directly on `main`; always use the `ai-work` branch.
-- If `ai-work` does not exist, create it from the current branch so committed work in progress is preserved. If it already exists, switch to `ai-work` and merge `main` into it before continuing.
+- At the start of project work, inspect the current branch and working tree, and preserve existing user changes. Never make task changes directly on `main`; always use the `ai-work` branch.
+- Synchronize `ai-work` with `main` only when starting work by creating or switching to `ai-work`: if `ai-work` does not exist, create it from `main`; if it exists and is not the current branch, switch to it and merge `main` into it. If already on `ai-work`, continue without merging `main`. Do not repeat this synchronization during ongoing work on `ai-work`.
 - If the user explicitly asks to redo all changes, first confirm that the current branch is `ai-work`, then run `git reset --hard main` on that branch and restart the work. Use this reset only for an explicit request to redo all changes.
 - Use Git to manage work and review the diff. When the task is complete and the working tree is ready, create focused commits. Never include unrelated or pre-existing changes in a commit.
 - Never merge `ai-work` into `main` or update `main` on the developer's behalf. The developer must lead the final merge into `main`. Do not push branches or open pull requests unless explicitly requested.
