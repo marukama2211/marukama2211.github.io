@@ -1,0 +1,100 @@
+---
+import heroBackground from '../assets/background.svg';
+import { SITE_TITLE } from '../consts';
+
+interface Props {
+	title?: string;
+	variant?: 'hero' | 'section';
+}
+
+const { title = SITE_TITLE, variant = 'section' } = Astro.props;
+---
+
+{variant === 'hero' ? (
+	<section class="page-title page-title--hero" aria-label={title}>
+		<img
+			class="page-title__image"
+			src={heroBackground.src}
+			width={heroBackground.width}
+			height={heroBackground.height}
+			alt=""
+			aria-hidden="true"
+			fetchpriority="high"
+		/>
+		<div class="page-title__overlay" aria-hidden="true"></div>
+		<h1>{title}</h1>
+	</section>
+) : (
+	<header class="page-title page-title--section">
+		<h1>{title}</h1>
+	</header>
+)}
+
+<style>
+	.page-title--hero {
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		width: 100vw;
+		height: calc(100vh - var(--site-header-height));
+		height: calc(100svh - var(--site-header-height));
+		margin-inline: calc(50% - 50vw);
+		overflow: hidden;
+		place-items: center;
+		background: #272d35;
+	}
+
+	.page-title__image,
+	.page-title__overlay {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.page-title__image {
+		z-index: -2;
+		object-fit: cover;
+	}
+
+	.page-title__overlay {
+		z-index: -1;
+		background: linear-gradient(120deg, rgb(16 22 28 / 52%), rgb(16 22 28 / 18%));
+	}
+
+	h1 {
+		position: relative;
+		margin: 0;
+		padding: 1rem;
+		color: #fff;
+		font-family: var(--font-display);
+		font-size: clamp(4rem, 13vw, 10rem);
+		font-weight: 600;
+		letter-spacing: -0.075em;
+		line-height: 1;
+		text-align: center;
+		text-shadow: 0 2px 28px rgb(0 0 0 / 20%);
+	}
+
+	.page-title--section {
+		padding: clamp(4rem, 10vw, 7rem) clamp(1.5rem, 7vw, 6rem) 3rem;
+	}
+
+	.page-title--section h1 {
+		padding: 0;
+		color: var(--ink);
+		font-size: clamp(3.5rem, 10vw, 7rem);
+		text-align: left;
+		text-shadow: none;
+	}
+
+	@media (max-width: 600px) {
+		.page-title--hero h1 {
+			font-size: clamp(3.5rem, 17vw, 6rem);
+		}
+
+		.page-title--section {
+			padding: 4rem 1.5rem 2.5rem;
+		}
+	}
+</style>
