@@ -1,88 +1,531 @@
 ---
 import { getCollection } from 'astro:content';
-import PageTitle from '../components/PageTitle.astro';
-import PostCard from '../components/PostCard.astro';
-import Layout from '../layouts/Layout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { CATEGORY_META, GITHUB_CONFIG, SITE_CONFIG, type ArticleCategory } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { slugifyTerm, sortByPublishDesc } from '../lib/content';
+import {
+	formatSyncedAt,
+	getDiscussionsData,
+	getGitHubStats,
+	getIssuesData,
+	resolveArticleGitHub,
+} from '../lib/github-data';
+import { withBase } from '../lib/url';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+const allPosts = sortByPublishDesc(await getCollection('blog', ({ data }) => !data.draft));
+
+const featuredPosts = allPosts.filter((p) => p.data.featured);
+const leadPost = featuredPosts[0] ?? allPosts[0];
+const secondaryFeatured = featuredPosts.slice(1, 3);
+const latestPosts = allPosts.filter((p) => p.id !== leadPost?.id).slice(0, 4);
+
+const recentlyUpdatedPosts = allPosts
+	.filter((p) => Boolean(p.data.updatedDate))
+	.sort(
+		(a, b) =>
+			(b.data.updatedDate?.valueOf() ?? 0) - (a.data.updatedDate?.valueOf() ?? 0),
+	)
 	.slice(0, 3);
+
+const popularPosts = [...allPosts]
+	.map((post) => {
+		const gh = resolveArticleGitHub(
+			post.id,
+			post.data.githubDiscussionId,
+			post.data.githubIssueNumber,
+		);
+		const engagement = gh.dataAvailable
+			? (gh.reactionCount ?? 0) * 2 + (gh.commentCount ?? 0) * 3
+			: -1;
+		return { post, engagement };
+	})
+	.sort(
+		(a, b) =>
+			b.engagement - a.engagement ||
+			b.post.data.publishDate.valueOf() - a.post.data.publishDate.valueOf(),
+	)
+	.slice(0, 3)
+	.map((item) => item.post);
+
+const categories = (Object.keys(CATEGORY_META) as ArticleCategory[]).map((cat) => ({
+	name: cat,
+	meta: CATEGORY_META[cat],
+	posts: allPosts.filter((p) => p.data.category === cat).slice(0, 3),
+	total: allPosts.filter((p) => p.data.category === cat).length,
+}));
+
+const ghStats = getGitHubStats();
+const discussions = getDiscussionsData();
+const issues = getIssuesData();
+const syncedLabel = formatSyncedAt(ghStats.fetchedAt);
 ---
 
-<Layout
-	description="ものづくりや日々の発見を記録する、marukamaの個人サイトです。"
-	activeNav="home"
->
-	<PageTitle variant="hero" />
+<BaseLayout description={SITE_CONFIG.description} activeNav="home">
+	<section class="masthead">
+		<div class="container masthead__grid">
+			<div class="masthead__copy">
+				<p class="eyebrow">TECHNICAL PUBLICATION · GITHUB-BACKED</p>
+				<h1>{SITE_CONFIG.editionTitle}</h1>
+				<p class="masthead__lead">{SITE_CONFIG.tagline}</p>
+				<p class="masthead__sub">
+					{SITE_CONFIG.description}
+				</p>
 
-	<section class="latest" aria-labelledby="latest-heading">
-		<div class="section-heading">
-			<div>
-				<p class="eyebrow">LATEST WRITING</p>
-				<h2 id="latest-heading">最近の記事</h2>
+				<form class="hero-search" action={withBase('/search/')} method="get" role="search">
+					<label class="sr-only" for="home-search-input">記事を検索</label>
+					<input
+						id="home-search-input"
+						name="q"
+						type="search"
+						placeholder="記事タイトル・タグ・キーワードで検索…"
+					/>
+					<button type="submit" class="btn btn--primary">検索</button>
+				</form>
 			</div>
-			<a href="/blog/">すべての記事 <span aria-hidden="true">→</span></a>
+
+			<aside class="masthead__telemetry" aria-label="GitHubコミュニティ概要">
+				<div class="telemetry-header">
+					<span class="eyebrow">REPOSITORY PULSE</span>
+					{
+						syncedLabel ? (
+							<span class="telemetry-sync">同期: {syncedLabel}</span>
+						) : (
+							<span class="telemetry-sync">同期待機中</span>
+						)
+					}
+				</div>
+				<dl class="telemetry-stats">
+					<div>
+						<dt>Articles</dt>
+						<dd>{allPosts.length}</dd>
+					</div>
+					<div>
+						<dt>Stars</dt>
+						<dd>{ghStats.repository.stars ?? '—'}</dd>
+					</div>
+					<div>
+						<dt>Discussions</dt>
+						<dd>{discussions.totalCount ?? '—'}</dd>
+					</div>
+					<div>
+						<dt>Open Issues</dt>
+						<dd>{issues.openCount ?? ghStats.repository.openIssuesCount ?? '—'}</dd>
+					</div>
+				</dl>
+				<div class="telemetry-actions">
+					<a class="btn" href={withBase('/community/')}>Community Hub</a>
+					<a
+						class="btn"
+						href={GITHUB_CONFIG.discussionsUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Discussions ↗
+					</a>
+				</div>
+			</aside>
 		</div>
-		{posts.length > 0 ? (
-			<div class="post-list">
-				{posts.map((post) => <PostCard post={post} />)}
-			</div>
-		) : (
-			<p class="empty-state">記事を準備しています。</p>
-		)}
 	</section>
-</Layout>
+
+	{
+		leadPost && (
+			<section class="section container" aria-labelledby="featured-heading">
+				<div class="section-head">
+					<div>
+						<p class="eyebrow">FEATURED EDITION</p>
+						<h2 id="featured-heading">注目記事</h2>
+					</div>
+					<a class="section-link" href={withBase('/blog/')}>
+						すべての記事 ({allPosts.length}) →
+					</a>
+				</div>
+
+				<div class="featured-grid">
+					<ArticleCard post={leadPost} variant="lead" />
+					{secondaryFeatured.length > 0 && (
+						<div class="featured-side">
+							{secondaryFeatured.map((post) => (
+								<ArticleCard post={post} />
+							))}
+						</div>
+					)}
+				</div>
+			</section>
+		)
+	}
+
+	<section class="section container" aria-labelledby="latest-heading">
+		<div class="editorial-columns">
+			<div>
+				<div class="section-head">
+					<div>
+						<p class="eyebrow">LATEST DISPATCHES</p>
+						<h2 id="latest-heading">最新記事</h2>
+					</div>
+					<a class="section-link" href={withBase('/blog/')}>一覧へ →</a>
+				</div>
+				<div class="card-stack">
+					{latestPosts.map((post) => <ArticleCard post={post} />)}
+				</div>
+			</div>
+
+			<aside class="rail" aria-label="注目・更新情報">
+				<div class="rail-block">
+					<p class="eyebrow">MOST DISCUSSED / POPULAR</p>
+					<h3>人気・注目トピック</h3>
+					<div class="card-stack">
+						{popularPosts.map((post) => <ArticleCard post={post} variant="compact" />)}
+					</div>
+				</div>
+
+				{
+					recentlyUpdatedPosts.length > 0 && (
+						<div class="rail-block">
+							<p class="eyebrow">RECENTLY UPDATED</p>
+							<h3>最近更新された記事</h3>
+							<div class="card-stack">
+								{recentlyUpdatedPosts.map((post) => (
+									<ArticleCard post={post} variant="compact" />
+								))}
+							</div>
+						</div>
+					)
+				}
+			</aside>
+		</div>
+	</section>
+
+	<section class="section container" aria-labelledby="categories-heading">
+		<div class="section-head">
+			<div>
+				<p class="eyebrow">SECTIONS BY TOPIC</p>
+				<h2 id="categories-heading">カテゴリ別の記事</h2>
+			</div>
+			<a class="section-link" href={withBase('/categories/')}>カテゴリ一覧 →</a>
+		</div>
+
+		<div class="category-grid">
+			{
+				categories
+					.filter((cat) => cat.total > 0)
+					.map((cat) => (
+						<section class="category-box">
+							<header class="category-box__head">
+								<div>
+									<h3>
+										<a href={withBase(`/categories/${slugifyTerm(cat.name)}/`)}>
+											{cat.name}
+										</a>
+									</h3>
+									<p>{cat.meta.labelJa} · {cat.total}本</p>
+								</div>
+							</header>
+							<p class="category-box__desc">{cat.meta.summary}</p>
+							<ul class="category-box__list">
+								{cat.posts.map((post) => (
+									<li>
+										<a href={withBase(`/blog/${post.id}/`)}>{post.data.title}</a>
+									</li>
+								))}
+							</ul>
+						</section>
+					))
+			}
+		</div>
+	</section>
+
+	<section class="section container" aria-labelledby="community-cta-heading">
+		<div class="community-banner">
+			<div>
+				<p class="eyebrow">OPEN PARTICIPATION</p>
+				<h2 id="community-cta-heading">記事を読むだけでなく、GitHubから議論に参加する</h2>
+				<p>
+					記事への質問、実装アイデアの提案、誤字や不具合の報告はすべて GitHub Discussions と
+					Issues で受け付けています。独自の会員登録は不要です。
+				</p>
+			</div>
+			<div class="community-banner__actions">
+				<a class="btn btn--primary" href={withBase('/community/')}>
+					コミュニティページを見る
+				</a>
+				<a
+					class="btn"
+					href={GITHUB_CONFIG.newBugIssueUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					バグを報告する ↗
+				</a>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
 
 <style>
-	.eyebrow {
-		display: flex;
+	.masthead {
+		padding-block: clamp(2.5rem, 6vw, 4.5rem);
+		border-bottom: 1px solid var(--border-subtle);
+		background: radial-gradient(
+			circle at 85% 15%,
+			var(--accent-gold-tint) 0%,
+			transparent 55%
+		);
+	}
+
+	.masthead__grid {
+		display: grid;
+		grid-template-columns: 1.45fr 1fr;
+		gap: var(--space-8);
 		align-items: center;
-		gap: 0.55rem;
-		margin: 0;
-		color: var(--accent-dark);
-		font-size: 0.7rem;
-		font-weight: 700;
-		letter-spacing: 0.13em;
 	}
 
-	.latest {
-		padding: clamp(3.5rem, 8vw, 6rem) clamp(1.5rem, 7vw, 6rem) 0;
+	.masthead__copy h1 {
+		margin: var(--space-3) 0;
+		font-family: var(--font-display);
+		font-size: var(--text-4xl);
+		line-height: 1.12;
+		letter-spacing: -0.04em;
 	}
 
-	.section-heading {
+	.masthead__lead {
+		margin: 0 0 var(--space-3);
+		font-size: var(--text-lg);
+		font-weight: 600;
+		color: var(--ink-primary);
+	}
+
+	.masthead__sub {
+		margin: 0 0 var(--space-6);
+		max-width: 54ch;
+		color: var(--ink-secondary);
+		font-size: var(--text-sm);
+	}
+
+	.hero-search {
 		display: flex;
-		align-items: end;
+		gap: var(--space-2);
+		max-width: 32rem;
+	}
+
+	.hero-search input {
+		flex: 1;
+		min-width: 0;
+		padding: 0.65rem 0.9rem;
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border-strong);
+		background: var(--bg-surface-1);
+		font-size: var(--text-sm);
+	}
+
+	.masthead__telemetry {
+		padding: var(--space-6);
+		border-radius: var(--radius-md);
+		border: 1px solid var(--border-strong);
+		background: var(--bg-surface-1);
+		box-shadow: var(--shadow-card);
+	}
+
+	.telemetry-header {
+		display: flex;
 		justify-content: space-between;
-		gap: 1rem;
-		margin-bottom: 1.5rem;
+		align-items: center;
+		gap: var(--space-2);
+		margin-bottom: var(--space-4);
 	}
 
-	.section-heading h2 {
-		margin: 0.5rem 0 0;
-		font-size: clamp(1.6rem, 4vw, 2.3rem);
-		letter-spacing: -0.06em;
+	.telemetry-sync {
+		font-size: var(--text-xs);
+		color: var(--ink-muted);
 	}
 
-	.section-heading > a {
-		padding-bottom: 0.25rem;
-		color: var(--muted);
-		font-size: 0.8rem;
+	.telemetry-stats {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-4);
+		margin: 0 0 var(--space-5);
+	}
+
+	.telemetry-stats div {
+		padding: var(--space-3);
+		border-radius: var(--radius-sm);
+		background: var(--bg-surface-2);
+	}
+
+	.telemetry-stats dt {
+		font-size: var(--text-xs);
+		color: var(--ink-muted);
+	}
+
+	.telemetry-stats dd {
+		margin: var(--space-1) 0 0;
+		font-family: var(--font-display);
+		font-size: var(--text-2xl);
+		font-weight: 700;
+		color: var(--accent-gold);
+	}
+
+	.telemetry-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+	}
+
+	.section {
+		padding-top: var(--space-16);
+	}
+
+	.section-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--space-3);
+		margin-bottom: var(--space-6);
+		padding-bottom: var(--space-3);
+		border-bottom: 1px solid var(--border-subtle);
+	}
+
+	.section-head h2 {
+		margin: var(--space-1) 0 0;
+		font-family: var(--font-display);
+		font-size: var(--text-2xl);
+		letter-spacing: -0.025em;
+	}
+
+	.section-link {
+		font-size: var(--text-sm);
+		color: var(--accent-gold);
 		text-decoration: none;
+		font-weight: 600;
 	}
 
-	.section-heading > a:hover {
-		color: var(--accent-dark);
+	.featured-grid {
+		display: grid;
+		grid-template-columns: 1.35fr 1fr;
+		gap: var(--space-5);
 	}
 
-	.empty-state {
-		padding: 2rem 0;
-		border-top: 1px solid var(--line);
-		color: var(--muted);
+	.featured-side,
+	.card-stack {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
 	}
 
-	@media (max-width: 600px) {
-		.section-heading {
-			align-items: start;
+	.editorial-columns {
+		display: grid;
+		grid-template-columns: 1.45fr 1fr;
+		gap: var(--space-8);
+		align-items: start;
+	}
+
+	.rail {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-8);
+	}
+
+	.rail-block h3 {
+		margin: var(--space-2) 0 var(--space-4);
+		font-family: var(--font-display);
+		font-size: var(--text-lg);
+	}
+
+	.category-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-5);
+	}
+
+	.category-box {
+		padding: var(--space-6);
+		border-radius: var(--radius-md);
+		border: 1px solid var(--border-subtle);
+		background: var(--bg-surface-1);
+	}
+
+	.category-box__head h3 {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: var(--text-xl);
+	}
+
+	.category-box__head h3 a {
+		text-decoration: none;
+		color: var(--accent-gold);
+	}
+
+	.category-box__head p {
+		margin: var(--space-1) 0 0;
+		font-size: var(--text-xs);
+		color: var(--ink-muted);
+	}
+
+	.category-box__desc {
+		margin: var(--space-3) 0 var(--space-4);
+		font-size: var(--text-sm);
+		color: var(--ink-secondary);
+	}
+
+	.category-box__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+		border-top: 1px solid var(--border-subtle);
+		padding-top: var(--space-3);
+	}
+
+	.category-box__list a {
+		font-size: var(--text-sm);
+		text-decoration: none;
+		color: var(--ink-primary);
+	}
+
+	.category-box__list a:hover {
+		color: var(--accent-gold);
+	}
+
+	.community-banner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-6);
+		padding: clamp(1.5rem, 3vw, 2.5rem);
+		border-radius: var(--radius-md);
+		border: 1px solid var(--border-strong);
+		background: linear-gradient(120deg, var(--bg-surface-1) 0%, var(--bg-surface-2) 100%);
+	}
+
+	.community-banner h2 {
+		margin: var(--space-2) 0;
+		font-family: var(--font-display);
+		font-size: var(--text-2xl);
+	}
+
+	.community-banner p {
+		margin: 0;
+		max-width: 56ch;
+		font-size: var(--text-sm);
+		color: var(--ink-secondary);
+	}
+
+	.community-banner__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+	}
+
+	@media (max-width: 900px) {
+		.masthead__grid,
+		.featured-grid,
+		.editorial-columns,
+		.category-grid {
+			grid-template-columns: 1fr;
 		}
 	}
 </style>

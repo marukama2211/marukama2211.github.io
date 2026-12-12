@@ -1,0 +1,339 @@
+---
+import { GITHUB_CONFIG } from '../config/site';
+import {
+	formatReactionEmoji,
+	formatSyncedAt,
+	resolveArticleGitHub,
+} from '../lib/github-data';
+import { formatShortDate } from '../lib/content';
+
+interface Props {
+	slug: string;
+	articleTitle: string;
+	discussionId?: number;
+	issueNumber?: number;
+}
+
+const { slug, articleTitle, discussionId, issueNumber } = Astro.props;
+const gh = resolveArticleGitHub(slug, discussionId, issueNumber);
+const syncedLabel = formatSyncedAt(gh.fetchedAt);
+
+const bugReportWithTitle = `${GITHUB_CONFIG.newBugIssueUrl}&title=${encodeURIComponent(
+	`[記事報告] ${articleTitle}`,
+)}`;
+---
+
+<section class="gh-panel" aria-labelledby="gh-community-heading">
+	<header class="gh-panel__header">
+		<div>
+			<p class="eyebrow">GITHUB COMMUNITY</p>
+			<h2 id="gh-community-heading">議論・リアクション・フィードバック</h2>
+		</div>
+		{
+			syncedLabel ? (
+				<span class="gh-panel__sync" title="GitHub Actions による最終同期日時">
+					最終同期: {syncedLabel}
+				</span>
+			) : (
+				<span class="gh-panel__sync">同期待機中</span>
+			)
+		}
+	</header>
+
+	<p class="gh-panel__notice">
+		本サイトは独自のアカウント管理やコメント投稿APIを持たず、<strong>GitHubアカウント</strong>による議論・リアクションをそのまま表示しています。リアクションやコメントの投稿はGitHub上のページで行われます。
+	</p>
+
+	<div class="gh-panel__grid">
+		<div class="gh-card">
+			<h3>リアクション（GitHub連携）</h3>
+			{
+				gh.discussionNumber === null ? (
+					<p class="gh-muted">この記事には対応する GitHub Discussion がまだ設定されていません。</p>
+				) : gh.dataAvailable ? (
+					<>
+						<p class="gh-stat">
+							<strong>{gh.reactionCount}</strong> <span>件のリアクション</span>
+						</p>
+						{gh.reactionGroups.length > 0 && (
+							<ul class="gh-reactions" aria-label="リアクション内訳">
+								{gh.reactionGroups.map((rg) => (
+									<li class="pill">
+										<span>{formatReactionEmoji(rg.content)}</span>
+										<span>{rg.count}</span>
+									</li>
+								))}
+							</ul>
+						)}
+					</>
+				) : (
+					<p class="gh-muted">
+						リアクション数は現在取得できません（初回同期前またはAPI未取得）。
+					</p>
+				)
+			}
+
+			{
+				gh.discussionUrl ? (
+					<a
+						class="btn btn--primary"
+						href={gh.discussionUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						GitHubでリアクションする ↗
+					</a>
+				) : (
+					<a
+						class="btn"
+						href={GITHUB_CONFIG.discussionsUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Discussions一覧を見る ↗
+					</a>
+				)
+			}
+		</div>
+
+		<div class="gh-card">
+			<h3>コメント・質問（GitHub Discussions）</h3>
+			{
+				gh.discussionNumber === null ? (
+					<p class="gh-muted">
+						記事に関する質問や感想は GitHub Discussions の Questions / General カテゴリから投稿できます。
+					</p>
+				) : gh.dataAvailable ? (
+					<p class="gh-stat">
+						<strong>{gh.commentCount}</strong> <span>件のコメント</span>
+					</p>
+				) : (
+					<p class="gh-muted">
+						コメント数は現在取得できません。GitHub上のDiscussionから最新の議論を確認できます。
+					</p>
+				)
+			}
+
+			<div class="gh-actions">
+				{
+					gh.discussionUrl ? (
+						<a
+							class="btn btn--primary"
+							href={gh.discussionUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							GitHubでコメントする ↗
+						</a>
+					) : (
+						<a
+							class="btn"
+							href={GITHUB_CONFIG.newDiscussionUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							新しいDiscussionを開く ↗
+						</a>
+					)
+				}
+				<a
+					class="btn"
+					href={bugReportWithTitle}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					誤字・不具合をIssueで報告 ↗
+				</a>
+			</div>
+		</div>
+	</div>
+
+	{
+		gh.dataAvailable && gh.latestComments.length > 0 && (
+			<div class="gh-comments">
+				<h3>最新のコメント（サニタイズ済みプレビュー）</h3>
+				<ul class="gh-comments__list">
+					{gh.latestComments.map((comment) => (
+						<li class="gh-comment">
+							<div class="gh-comment__meta">
+								<span class="gh-comment__author">@{comment.author.login}</span>
+								<time datetime={comment.createdAt}>
+									{formatShortDate(comment.createdAt)}
+								</time>
+								{comment.reactionCount > 0 && <span>✨ {comment.reactionCount}</span>}
+								{comment.url && (
+									<a href={comment.url} target="_blank" rel="noopener noreferrer">
+										GitHubで読む ↗
+									</a>
+								)}
+							</div>
+							<p class="gh-comment__body">{comment.bodyText}</p>
+						</li>
+					))}
+				</ul>
+			</div>
+		)
+	}
+</section>
+
+<style>
+	.gh-panel {
+		margin-top: var(--space-12);
+		padding: var(--space-6);
+		border-radius: var(--radius-md);
+		border: 1px solid var(--border-strong);
+		background: var(--bg-surface-1);
+	}
+
+	.gh-panel__header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--space-3);
+	}
+
+	.gh-panel__header h2 {
+		margin: var(--space-2) 0 0;
+		font-family: var(--font-display);
+		font-size: var(--text-xl);
+	}
+
+	.gh-panel__sync {
+		font-size: var(--text-xs);
+		color: var(--ink-muted);
+	}
+
+	.gh-panel__notice {
+		margin: var(--space-3) 0 var(--space-5);
+		padding: var(--space-3) var(--space-4);
+		border-left: 3px solid var(--accent-blue);
+		background: var(--accent-blue-tint);
+		border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+		font-size: var(--text-sm);
+		color: var(--ink-secondary);
+	}
+
+	.gh-panel__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+
+	.gh-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		padding: var(--space-5);
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border-subtle);
+		background: var(--bg-surface-2);
+	}
+
+	.gh-card h3 {
+		margin: 0;
+		font-size: var(--text-base);
+	}
+
+	.gh-stat {
+		margin: 0;
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-2);
+	}
+
+	.gh-stat strong {
+		font-family: var(--font-display);
+		font-size: var(--text-2xl);
+		color: var(--accent-gold);
+	}
+
+	.gh-stat span,
+	.gh-muted {
+		margin: 0;
+		font-size: var(--text-sm);
+		color: var(--ink-secondary);
+	}
+
+	.gh-reactions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.gh-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-top: auto;
+	}
+
+	.gh-card > .btn {
+		margin-top: auto;
+		align-self: flex-start;
+	}
+
+	.gh-comments {
+		margin-top: var(--space-6);
+		padding-top: var(--space-5);
+		border-top: 1px solid var(--border-subtle);
+	}
+
+	.gh-comments h3 {
+		margin: 0 0 var(--space-4);
+		font-size: var(--text-base);
+	}
+
+	.gh-comments__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+	}
+
+	.gh-comment {
+		padding: var(--space-4);
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border-subtle);
+		background: var(--bg-page);
+	}
+
+	.gh-comment__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+		font-size: var(--text-xs);
+		color: var(--ink-muted);
+		margin-bottom: var(--space-2);
+	}
+
+	.gh-comment__author {
+		font-weight: 700;
+		color: var(--ink-primary);
+	}
+
+	.gh-comment__meta a {
+		margin-left: auto;
+		color: var(--accent-gold);
+		text-decoration: none;
+	}
+
+	.gh-comment__body {
+		margin: 0;
+		font-size: var(--text-sm);
+		color: var(--ink-secondary);
+		line-height: 1.65;
+	}
+
+	@media (max-width: 720px) {
+		.gh-panel__grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

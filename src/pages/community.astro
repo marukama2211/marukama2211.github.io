@@ -1,0 +1,451 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { GITHUB_CONFIG } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatShortDate } from '../lib/content';
+import {
+	formatSyncedAt,
+	getDiscussionsData,
+	getGitHubStats,
+	getIssuesData,
+} from '../lib/github-data';
+
+const stats = getGitHubStats();
+const discussions = getDiscussionsData();
+const issues = getIssuesData();
+const syncedLabel = formatSyncedAt(stats.fetchedAt ?? discussions.fetchedAt ?? issues.fetchedAt);
+---
+
+<BaseLayout
+	title="Community"
+	description="GitHub DiscussionsとIssuesを通じた質問、アイデア提案、作品紹介、バグ報告のコミュニティハブ。"
+	activeNav="community"
+>
+	<div class="container page-wrap">
+		<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Community' }]} />
+
+		<header class="page-head">
+			<div class="page-head__top">
+				<div>
+					<p class="eyebrow">GITHUB-POWERED COMMUNITY</p>
+					<h1>Community Hub</h1>
+				</div>
+				{
+					syncedLabel ? (
+						<span class="pill">最終同期: {syncedLabel}</span>
+					) : (
+						<span class="pill">初回同期待機中</span>
+					)
+				}
+			</div>
+			<p>
+				本サイトは独自のアカウント登録やコメントフォームを持たず、GitHub Discussions と GitHub
+				Issues をコミュニティ基盤として利用しています。GitHub アカウントで直接議論・報告に参加できます。
+			</p>
+		</header>
+
+		<section class="stats-grid" aria-label="リポジトリ統計">
+			<div class="stat-card">
+				<span>Repository Stars</span>
+				<strong>{stats.repository.stars ?? '取得できません'}</strong>
+			</div>
+			<div class="stat-card">
+				<span>Forks</span>
+				<strong>{stats.repository.forks ?? '取得できません'}</strong>
+			</div>
+			<div class="stat-card">
+				<span>Discussions</span>
+				<strong>{discussions.totalCount ?? '取得できません'}</strong>
+			</div>
+			<div class="stat-card">
+				<span>Open Issues</span>
+				<strong>{issues.openCount ?? stats.repository.openIssuesCount ?? '取得できません'}</strong>
+			</div>
+		</section>
+
+		{
+			stats.repository.latestRelease && (
+				<div class="release-bar">
+					<span>Latest Release:</span>
+					<a
+						href={stats.repository.latestRelease.url}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{stats.repository.latestRelease.tagName} ({stats.repository.latestRelease.name}) ↗
+					</a>
+					<time datetime={stats.repository.latestRelease.publishedAt}>
+						{formatShortDate(stats.repository.latestRelease.publishedAt)}
+					</time>
+				</div>
+			)
+		}
+
+		<section class="section" aria-labelledby="participate-heading">
+			<h2 id="participate-heading">参加・報告の窓口</h2>
+			<div class="action-grid">
+				<div class="action-card">
+					<h3>GitHub Discussions</h3>
+					<p>技術的な質問、記事への感想、改善アイデア、作品紹介はこちらから投稿できます。</p>
+					<a
+						class="btn btn--primary"
+						href={GITHUB_CONFIG.newDiscussionUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Discussionを作成する ↗
+					</a>
+				</div>
+				<div class="action-card">
+					<h3>バグ・誤字の報告</h3>
+					<p>表示崩れ、リンク切れ、記事コードの誤りなどを Issue Form から報告できます。</p>
+					<a
+						class="btn"
+						href={GITHUB_CONFIG.newBugIssueUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						バグ報告フォームを開く ↗
+					</a>
+				</div>
+				<div class="action-card">
+					<h3>機能リクエスト</h3>
+					<p>サイト機能や記事テーマのリクエストを Issue Form から提案できます。</p>
+					<a
+						class="btn"
+						href={GITHUB_CONFIG.newFeatureIssueUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						機能リクエストを送る ↗
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" aria-labelledby="disc-cat-heading">
+			<h2 id="disc-cat-heading">Discussions カテゴリ構成</h2>
+			<div class="cat-grid">
+				{
+					GITHUB_CONFIG.discussionCategories.map((cat) => (
+						<div class="cat-item">
+							<div class="cat-item__head">
+								<strong>{cat.name}</strong>
+								<span class="pill pill--blue">{cat.labelJa}</span>
+							</div>
+							<p>{cat.description}</p>
+						</div>
+					))
+				}
+			</div>
+		</section>
+
+		<div class="two-col">
+			<section class="section" aria-labelledby="recent-disc-heading">
+				<div class="list-head">
+					<h2 id="recent-disc-heading">最新の Discussions</h2>
+					<a href={GITHUB_CONFIG.discussionsUrl} target="_blank" rel="noopener noreferrer">
+						すべて見る ↗
+					</a>
+				</div>
+				{
+					discussions.items.length > 0 ? (
+						<ul class="feed-list">
+							{discussions.items.slice(0, 8).map((d) => (
+								<li class="feed-item">
+									<div class="feed-item__meta">
+										<span class="pill">{d.category.name}</span>
+										<span>@{d.author.login}</span>
+										<span>💬 {d.commentCount}</span>
+										<span>✨ {d.reactionCount}</span>
+									</div>
+									<a href={d.url} target="_blank" rel="noopener noreferrer">
+										#{d.number} {d.title} ↗
+									</a>
+									{d.bodyExcerpt && <p>{d.bodyExcerpt}</p>}
+								</li>
+							))}
+						</ul>
+					) : (
+						<p class="empty-box">
+							現在表示できる Discussion データはありません（未作成または同期待機中）。
+						</p>
+					)
+				}
+			</section>
+
+			<section class="section" aria-labelledby="open-issues-heading">
+				<div class="list-head">
+					<h2 id="open-issues-heading">未解決の Issues</h2>
+					<a href={GITHUB_CONFIG.issuesUrl} target="_blank" rel="noopener noreferrer">
+						すべて見る ↗
+					</a>
+				</div>
+				{
+					issues.items.length > 0 ? (
+						<ul class="feed-list">
+							{issues.items.slice(0, 8).map((issue) => (
+								<li class="feed-item">
+									<div class="feed-item__meta">
+										<span>@{issue.author.login}</span>
+										<time datetime={issue.createdAt}>
+											{formatShortDate(issue.createdAt)}
+										</time>
+										<span>💬 {issue.commentCount}</span>
+									</div>
+									<a href={issue.url} target="_blank" rel="noopener noreferrer">
+										#{issue.number} {issue.title} ↗
+									</a>
+									{issue.labels.length > 0 && (
+										<div class="label-row">
+											{issue.labels.map((l) => (
+												<span class="pill">{l.name}</span>
+											))}
+										</div>
+									)}
+								</li>
+							))}
+						</ul>
+					) : (
+						<p class="empty-box">現在オープンな Issue はありません（または同期待機中）。</p>
+					)
+				}
+			</section>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.page-wrap {
+		padding-top: var(--space-8);
+	}
+
+	.page-head {
+		margin-bottom: var(--space-8);
+	}
+
+	.page-head__top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+	}
+
+	.page-head h1 {
+		margin: var(--space-2) 0 var(--space-3);
+		font-family: var(--font-display);
+		font-size: clamp(2rem, 4vw, 3rem);
+	}
+
+	.page-head p {
+		margin: 0;
+		color: var(--ink-secondary);
+		max-width: 68ch;
+	}
+
+	.stats-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--space-4);
+		margin-bottom: var(--space-6);
+	}
+
+	.stat-card {
+		padding: var(--space-5);
+		border-radius: var(--radius-md);
+		border: 1px solid var(--border-subtle);
+		background: var(--bg-surface-1);
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+	}
+
+	.stat-card span {
+		font-size: var(--text-xs);
+		color: var(--ink-muted);
+	}
+
+	.stat-card strong {
+		font-family: var(--font-display);
+		font-size: var(--text-xl);
+		color: var(--accent-gold);
+	}
+
+	.release-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-3) var(--space-4);
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border-subtle);
+		background: var(--bg-surface-2);
+		font-size: var(--text-sm);
+		margin-bottom: var(--space-8);
+	}
+
+	.release-bar a {
+		color: var(--accent-gold);
+		font-weight: 600;
+	}
+
+	.section {
+		margin-top: var(--space-10);
+	}
+
+	.section h2 {
+		margin: 0 0 var(--space-4);
+		font-family: var(--font-display);
+		font-size: var(--text-xl);
+	}
+
+	.action-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+
+	.action-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		padding: var(--space-5);
+		border-radius: var(--radius-md);
+		border: 1px solid var(--border-strong);
+		background: var(--bg-surface-1);
+	}
+
+	.action-card h3 {
+		margin: 0;
+		font-size: var(--text-base);
+	}
+
+	.action-card p {
+		margin: 0;
+		font-size: var(--text-sm);
+		color: var(--ink-secondary);
+	}
+
+	.action-card .btn {
+		margin-top: auto;
+		align-self: flex-start;
+	}
+
+	.cat-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+
+	.cat-item {
+		padding: var(--space-4);
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border-subtle);
+		background: var(--bg-surface-1);
+	}
+
+	.cat-item__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+		margin-bottom: var(--space-2);
+	}
+
+	.cat-item p {
+		margin: 0;
+		font-size: var(--text-xs);
+		color: var(--ink-secondary);
+	}
+
+	.two-col {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-6);
+	}
+
+	.list-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		margin-bottom: var(--space-4);
+	}
+
+	.list-head h2 {
+		margin: 0;
+	}
+
+	.list-head a {
+		font-size: var(--text-xs);
+		color: var(--accent-gold);
+		text-decoration: none;
+	}
+
+	.feed-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+	}
+
+	.feed-item {
+		padding: var(--space-4);
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border-subtle);
+		background: var(--bg-surface-1);
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+	}
+
+	.feed-item__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2);
+		font-size: var(--text-xs);
+		color: var(--ink-muted);
+	}
+
+	.feed-item a {
+		font-weight: 600;
+		font-size: var(--text-sm);
+		text-decoration: none;
+	}
+
+	.feed-item a:hover {
+		color: var(--accent-gold);
+	}
+
+	.feed-item p {
+		margin: 0;
+		font-size: var(--text-xs);
+		color: var(--ink-secondary);
+	}
+
+	.label-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-1);
+	}
+
+	.empty-box {
+		padding: var(--space-6);
+		border-radius: var(--radius-sm);
+		border: 1px dashed var(--border-strong);
+		color: var(--ink-secondary);
+		font-size: var(--text-sm);
+	}
+
+	@media (max-width: 900px) {
+		.stats-grid,
+		.action-grid,
+		.cat-grid,
+		.two-col {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
