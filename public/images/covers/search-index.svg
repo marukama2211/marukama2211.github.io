@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#101216" />
+  <circle cx="460" cy="300" r="145" stroke="#C9A86A" stroke-width="3" fill="#16181C" />
+  <line x1="565" y1="405" x2="660" y2="500" stroke="#C9A86A" stroke-width="10" stroke-linecap="round" />
+  <text x="380" y="308" fill="#F3F4F6" font-family="monospace" font-size="28" font-weight="700">QUERY</text>
+  <rect x="700" y="150" width="380" height="72" rx="8" fill="#16181C" stroke="#C9A86A" stroke-width="2" />
+  <rect x="700" y="250" width="380" height="72" rx="8" fill="#16181C" stroke="#8BAEC9" stroke-width="2" />
+  <rect x="700" y="350" width="380" height="72" rx="8" fill="#16181C" stroke="#FFFFFF" stroke-opacity="0.2" />
+  <text x="728" y="193" fill="#C9A86A" font-family="monospace" font-size="18">SCORE 14.2 // TITLE MATCH</text>
+  <text x="728" y="293" fill="#8BAEC9" font-family="monospace" font-size="18">SCORE 8.6 // TAG + DESC</text>
+  <text x="728" y="393" fill="#A1A1AA" font-family="monospace" font-size="18">SCORE 3.1 // BODY TOKEN</text>
+</svg>

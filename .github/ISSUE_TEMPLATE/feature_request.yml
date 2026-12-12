@@ -1,0 +1,19 @@
+name: 機能リクエスト・記事テーマ提案
+description: サイトの機能改善や取り上げてほしい技術テーマを提案します
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 提案の概要
+      description: 追加・改善したい機能や記事テーマをご記入ください。
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: 背景・目的
+      description: どのような課題を解決したいか、なぜあると便利かをご記入ください。
+    validations:
+      required: false

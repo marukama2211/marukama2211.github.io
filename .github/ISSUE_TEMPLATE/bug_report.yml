@@ -1,0 +1,30 @@
+name: バグ・誤字の報告
+description: サイトの表示崩れ、リンク切れ、記事内の誤記やコードの不具合を報告します
+title: "[Bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ご報告ありがとうございます。記事の内容に関する質問や感想は GitHub Discussions もご利用いただけます。
+  - type: input
+    id: page_url
+    attributes:
+      label: 該当ページ URL / 記事タイトル
+      description: 問題が発生したページのURLまたは記事名を入力してください。
+      placeholder: https://marukama2211.github.io/blog/...
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 不具合の内容
+      description: どのような問題が起きているか具体的にご記入ください。
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 利用環境（任意）
+      description: OS・ブラウザ・画面幅（PC / スマートフォンなど）
+      placeholder: macOS / Chrome / Desktop

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#121418" />
+  <rect x="80" y="70" width="1040" height="490" rx="12" fill="#16181C" stroke="#C9A86A" stroke-opacity="0.35" stroke-width="1.5" />
+  <line x1="80" y1="150" x2="1120" y2="150" stroke="#FFFFFF" stroke-opacity="0.1" />
+  <line x1="480" y1="150" x2="480" y2="560" stroke="#FFFFFF" stroke-opacity="0.1" />
+  <circle cx="122" cy="110" r="8" fill="#C9A86A" />
+  <circle cx="150" cy="110" r="8" fill="#8BAEC9" />
+  <circle cx="178" cy="110" r="8" fill="#71717A" />
+  <text x="220" y="116" fill="#A1A1AA" font-family="monospace" font-size="16">EDITORIAL DESIGN SYSTEM // TOKENS.CSS</text>
+  <text x="125" y="230" fill="#C9A86A" font-family="sans-serif" font-size="58" font-weight="700">Aa 永</text>
+  <text x="125" y="280" fill="#A1A1AA" font-family="monospace" font-size="18">Measure: 720px / Scale: 4px</text>
+  <rect x="125" y="325" width="76" height="76" rx="8" fill="#0E0F11" stroke="#FFFFFF" stroke-opacity="0.2" />
+  <rect x="215" y="325" width="76" height="76" rx="8" fill="#C9A86A" />
+  <rect x="305" y="325" width="76" height="76" rx="8" fill="#8BAEC9" />
+  <rect x="395" y="325" width="52" height="76" rx="8" fill="#F6F5F0" />
+  <rect x="530" y="195" width="540" height="32" rx="4" fill="#1E2026" />
+  <rect x="530" y="248" width="460" height="18" rx="4" fill="#2A2D35" />
+  <rect x="530" y="280" width="510" height="18" rx="4" fill="#2A2D35" />
+  <rect x="530" y="312" width="380" height="18" rx="4" fill="#2A2D35" />
+  <rect x="530" y="368" width="540" height="135" rx="8" fill="#0E0F11" stroke="#8BAEC9" stroke-opacity="0.4" />
+  <text x="556" y="418" fill="#8BAEC9" font-family="monospace" font-size="17">--bg-page: #0E0F11 | #F6F5F0</text>
+  <text x="556" y="452" fill="#C9A86A" font-family="monospace" font-size="17">--accent-gold: #C9A86A | #8C6B2D</text>
+</svg>
