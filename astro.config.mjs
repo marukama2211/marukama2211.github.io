@@ -21,27 +21,23 @@ export default defineConfig({
 	},
 	markdown: {
 		shikiConfig: {
-			themes: {
-				light: 'github-light',
-				dark: 'github-dark-dimmed',
-			},
-			defaultColor: false,
+			theme: 'one-light',
 			wrap: true,
 		},
 	},
 	fonts: [
 		{
 			provider: fontProviders.google(),
-			name: 'Montserrat',
-			cssVariable: '--font-montserrat',
-			weights: ['500 800'],
-			styles: ['normal'],
+			name: 'Cormorant Garamond',
+			cssVariable: '--font-cormorant',
+			weights: ['500 700'],
+			styles: ['normal', 'italic'],
 		},
 		{
 			provider: fontProviders.google(),
-			name: 'DM Sans',
-			cssVariable: '--font-dm-sans',
-			weights: ['400 700'],
+			name: 'Shippori Mincho',
+			cssVariable: '--font-shippori',
+			weights: ['500 700'],
 			styles: ['normal'],
 		},
 		{

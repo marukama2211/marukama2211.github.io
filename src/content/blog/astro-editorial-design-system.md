@@ -14,7 +14,7 @@ tags:
 cover:
   src: /images/covers/design-system.svg
   alt: エディトリアルデザインシステムのカラーパレットとタイポグラフィ構成図
-  caption: ダーク基調（#0E0F11）とライト紙面基調（#F6F5F0）を同一のCSS変数インターフェースで切替
+  caption: 白・グレー・黒の紙面基調に金と淡いブルーのアクセントを重ね、明朝とゴシックのWebフォントを混在
 draft: false
 featured: true
 ---

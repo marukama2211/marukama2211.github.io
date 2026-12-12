@@ -445,7 +445,7 @@ const articleJsonLd = {
 
 	.toc-sticky a:hover,
 	.toc-mobile a:hover {
-		color: var(--accent-gold);
+		color: var(--accent-blue-hover);
 	}
 
 	.prose {
@@ -476,7 +476,11 @@ const articleJsonLd = {
 	}
 
 	.prose :global(a) {
-		color: var(--accent-gold);
+		color: var(--accent-gold-hover);
+	}
+
+	.prose :global(a:hover) {
+		color: var(--accent-blue-hover);
 	}
 
 	.prose :global(ul),
@@ -595,7 +599,7 @@ const articleJsonLd = {
 	}
 
 	.post-nav__item:hover {
-		border-color: var(--accent-gold);
+		border-color: var(--accent-blue);
 	}
 
 	.post-nav__item span {

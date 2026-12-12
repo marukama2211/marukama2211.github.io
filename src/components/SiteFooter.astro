@@ -27,8 +27,6 @@ const yearRange =
 				<li><a href={withBase('/blog/')}>Articles</a></li>
 				<li><a href={withBase('/categories/')}>Categories</a></li>
 				<li><a href={withBase('/tags/')}>Tags</a></li>
-				<li><a href={withBase('/archive/')}>Archive</a></li>
-				<li><a href={withBase('/search/')}>Search</a></li>
 			</ul>
 		</div>
 
@@ -74,8 +72,8 @@ const yearRange =
 	</div>
 
 	<div class="container site-footer__bottom">
-		<p>© {yearRange} {AUTHOR_CONFIG.name} ({AUTHOR_CONFIG.handle})</p>
-		<a href="#page-top">ページの先頭へ ↑</a>
+		<p>© {yearRange} {AUTHOR_CONFIG.name} ({AUTHOR_CONFIG.handle}) — Paris · Tokyo</p>
+		<a href="#page-top">Back to top ↑</a>
 	</div>
 </footer>
 
@@ -141,7 +139,7 @@ const yearRange =
 	}
 
 	.site-footer__col a:hover {
-		color: var(--accent-gold);
+		color: var(--accent-blue-hover);
 	}
 
 	.site-footer__bottom {
@@ -164,7 +162,7 @@ const yearRange =
 	}
 
 	.site-footer__bottom a:hover {
-		color: var(--accent-gold);
+		color: var(--accent-blue-hover);
 	}
 
 	@media (max-width: 820px) {

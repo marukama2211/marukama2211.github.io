@@ -1,12 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#101216" />
-  <circle cx="460" cy="300" r="145" stroke="#C9A86A" stroke-width="3" fill="#16181C" />
-  <line x1="565" y1="405" x2="660" y2="500" stroke="#C9A86A" stroke-width="10" stroke-linecap="round" />
-  <text x="380" y="308" fill="#F3F4F6" font-family="monospace" font-size="28" font-weight="700">QUERY</text>
-  <rect x="700" y="150" width="380" height="72" rx="8" fill="#16181C" stroke="#C9A86A" stroke-width="2" />
-  <rect x="700" y="250" width="380" height="72" rx="8" fill="#16181C" stroke="#8BAEC9" stroke-width="2" />
-  <rect x="700" y="350" width="380" height="72" rx="8" fill="#16181C" stroke="#FFFFFF" stroke-opacity="0.2" />
-  <text x="728" y="193" fill="#C9A86A" font-family="monospace" font-size="18">SCORE 14.2 // TITLE MATCH</text>
-  <text x="728" y="293" fill="#8BAEC9" font-family="monospace" font-size="18">SCORE 8.6 // TAG + DESC</text>
-  <text x="728" y="393" fill="#A1A1AA" font-family="monospace" font-size="18">SCORE 3.1 // BODY TOKEN</text>
+  <rect width="1200" height="630" fill="#FCFBF8"/>
+  <rect x="30" y="30" width="1140" height="570" fill="#FFFFFF" stroke="#A5834B" stroke-opacity="0.6" stroke-width="1.5"/>
+  <rect x="42" y="42" width="1116" height="546" fill="none" stroke="#A5834B" stroke-opacity="0.25" stroke-width="0.75"/>
+  <text x="90" y="112" fill="#A5834B" font-family="Verdana, sans-serif" font-size="17" letter-spacing="6">STATIC SEARCH INDEX RANKING</text>
+  <line x1="90" y1="130" x2="170" y2="130" stroke="#A5834B" stroke-width="1.5"/>
+  
+  <g stroke="#55565A" stroke-width="1.5" fill="#FFFFFF">
+    <rect x="90" y="190" width="420" height="64" rx="2"/>
+  </g>
+  <text x="116" y="232" fill="#17181A" font-family="'Courier New', monospace" font-size="26">QUERY</text>
+  <line x1="480" y1="222" x2="500" y2="242" stroke="#A5834B" stroke-width="3"/>
+  <circle cx="478" cy="220" r="12" stroke="#A5834B" stroke-width="2" fill="none"/>
+  <g font-family="'Courier New', monospace" font-size="18">
+    <text x="560" y="205" fill="#A5834B">SCORE 14.2 — TITLE MATCH</text>
+    <text x="560" y="330" fill="#8FB0C9">SCORE 8.6 — TAG + DESC</text>
+    <text x="560" y="455" fill="#8B8C90">SCORE 3.1 — BODY TOKEN</text>
+  </g>
+  <g fill="#FFFFFF" stroke="#D9D6CD" stroke-width="1.5">
+    <rect x="560" y="225" width="550" height="72"/>
+    <rect x="560" y="350" width="470" height="72"/>
+    <rect x="560" y="475" width="360" height="72"/>
+  </g>
+  <g fill="#55565A">
+    <rect x="584" y="245" width="300" height="12"/>
+    <rect x="584" y="268" width="220" height="9" fill="#D9D6CD"/>
+    <rect x="584" y="370" width="260" height="12"/>
+    <rect x="584" y="393" width="180" height="9" fill="#D9D6CD"/>
+    <rect x="584" y="495" width="200" height="12"/>
+    <rect x="584" y="518" width="140" height="9" fill="#D9D6CD"/>
+  </g>
+
+  <line x1="90" y1="548" x2="1110" y2="548" stroke="#D9D6CD" stroke-width="1"/>
+  <text x="90" y="578" fill="#8B8C90" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-style="italic">marukama Technical Publisher</text>
+  <text x="1110" y="578" fill="#8B8C90" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-style="italic" text-anchor="end">Paris — Tokyo</text>
 </svg>

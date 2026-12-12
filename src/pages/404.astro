@@ -9,12 +9,11 @@ import { withBase } from '../lib/url';
 		<p class="eyebrow">HTTP 404</p>
 		<h1>ページが見つかりません</h1>
 		<p>
-			URL が変更されたか、記事が移動した可能性があります。トップページや記事検索から目的のページをお探しください。
+			URL が変更されたか、記事が移動した可能性があります。トップページや記事一覧から目的のページをお探しください。
 		</p>
 		<div class="not-found__actions">
 			<a class="btn btn--primary" href={withBase('/')}>トップへ戻る</a>
 			<a class="btn" href={withBase('/blog/')}>記事一覧</a>
-			<a class="btn" href={withBase('/search/')}>記事検索</a>
 			<a
 				class="btn"
 				href={GITHUB_CONFIG.newBugIssueUrl}

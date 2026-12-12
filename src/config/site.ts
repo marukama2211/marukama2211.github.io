@@ -135,8 +135,6 @@ export const NAV_LINKS = [
 	{ label: 'Home', href: '/', key: 'home' },
 	{ label: 'Articles', href: '/blog/', key: 'blog' },
 	{ label: 'Categories', href: '/categories/', key: 'categories' },
-	{ label: 'Archive', href: '/archive/', key: 'archive' },
 	{ label: 'Community', href: '/community/', key: 'community' },
-	{ label: 'Search', href: '/search/', key: 'search' },
 	{ label: 'About', href: '/about/', key: 'about' },
 ] as const;
