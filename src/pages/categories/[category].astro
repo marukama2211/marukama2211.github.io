@@ -26,13 +26,13 @@ const { category, meta, posts } = Astro.props;
 <BaseLayout
 	title={`${category} (${meta.labelJa})`}
 	description={meta.summary}
-	activeNav="categories"
+	activeNav="blog"
 >
 	<div class="container page-wrap">
 		<Breadcrumbs
 			items={[
 				{ label: 'Home', href: '/' },
-				{ label: 'Categories', href: '/categories/' },
+				{ label: 'Articles', href: '/blog/' },
 				{ label: category },
 			]}
 		/>

@@ -47,7 +47,7 @@ Astro + TypeScript で構築された、**GitHub 連携型テクニカルパブ�
     ├── data/github/            # 同期されたキャッシュJSON（4ファイル）
     ├── layouts/BaseLayout.astro
     ├── lib/                    # URL・記事集計・GitHubデータ読み込みヘルパー
-    ├── pages/                  # 各ルート（/, /blog/, /categories/, /tags/, /community/, /about/, /404, /rss.xml, /search-index.json）
+    ├── pages/                  # 各ルート（/, /blog/, /categories/[category]/, /tags/, /community/, /about/, /404, /rss.xml, /search-index.json）
     ├── styles/                 # tokens.css / global.css
     └── types/github.ts         # JSON スキーマ型定義
 ```
