@@ -16,7 +16,7 @@ Astro + TypeScript で構築された、**GitHub 連携型テクニカルパブ�
 - **ゼロ認証・GitHub 連携コミュニティ**: コメント、リアクション、質問、バグ報告、機能要望はすべて GitHub 側の認証・画面に委譲し、サイト側は安全なキャッシュ JSON を表示します。
 - **GitHub Actions による疑似バックエンド同期**: `discussion` / `discussion_comment` / `issues` / `issue_comment` のイベント駆動、6時間ごとの定期同期（`schedule`）、および手動実行（`workflow_dispatch`）で `src/data/github/*.json` を更新します。
 - **セキュリティ設計**: 外部投稿テキストはすべてサニタイズし、HTML/スクリプトを実行させません。`GITHUB_TOKEN` は Actions 環境内でのみ最小権限で使用し、ブラウザや公開成果物には一切含めません。
-- **エディトリアルデザインシステム**: ダーク基調（`#0E0F11` + ゴールド `#C9A86A`）とライト紙面基調（`#F6F5F0` + ブロンズ `#8C6B2D`）を両立し、FOUC を防ぐテーマ切替と Shiki デュアルテーマに対応しています。
+- **エディトリアルデザインシステム**: 白・グレー・黒を基調に金（`#A5834B`）と淡いブルー（`#8FB0C9`、リンクホバー）をアクセントに据え、明朝（Cormorant Garamond / Shippori Mincho）× ゴシック（Noto Sans JP）のWebフォント混在で構成しています。絵文字は使わず、アイコン・イラストはすべてSVGです。
 - **静的検索・SEO・フィード**: ビルド時生成の `/search-index.json` による関連度順検索、`/rss.xml`、`/sitemap-index.xml`、`robots.txt`、JSON-LD 構造化データを完備しています。
 
 ---
@@ -47,7 +47,7 @@ Astro + TypeScript で構築された、**GitHub 連携型テクニカルパブ�
     ├── data/github/            # 同期されたキャッシュJSON（4ファイル）
     ├── layouts/BaseLayout.astro
     ├── lib/                    # URL・記事集計・GitHubデータ読み込みヘルパー
-    ├── pages/                  # 各ルート（/, /blog/, /categories/, /tags/, /archive/, /search/, /community/, /about/, /404, /rss.xml, /search-index.json）
+    ├── pages/                  # 各ルート（/, /blog/, /categories/, /tags/, /community/, /about/, /404, /rss.xml, /search-index.json）
     ├── styles/                 # tokens.css / global.css
     └── types/github.ts         # JSON スキーマ型定義
 ```

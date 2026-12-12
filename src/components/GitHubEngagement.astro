@@ -160,7 +160,12 @@ const bugReportWithTitle = `${GITHUB_CONFIG.newBugIssueUrl}&title=${encodeURICom
 								<time datetime={comment.createdAt}>
 									{formatShortDate(comment.createdAt)}
 								</time>
-								{comment.reactionCount > 0 && <span>✨ {comment.reactionCount}</span>}
+								{comment.reactionCount > 0 && (
+									<span class="feed-stat">
+										<svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true"><path d="M8 1.5l1.6 3.9 4.2.3-3.2 2.7 1 4.1L8 10.3l-3.6 2.2 1-4.1L2.2 5.7l4.2-.3L8 1.5Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+										{comment.reactionCount}
+									</span>
+								)}
 								{comment.url && (
 									<a href={comment.url} target="_blank" rel="noopener noreferrer">
 										GitHubで読む ↗
@@ -316,6 +321,16 @@ const bugReportWithTitle = `${GITHUB_CONFIG.newBugIssueUrl}&title=${encodeURICom
 	.gh-comment__author {
 		font-weight: 700;
 		color: var(--ink-primary);
+	}
+
+	.feed-stat {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+	}
+
+	.feed-stat svg {
+		color: var(--accent-gold);
 	}
 
 	.gh-comment__meta a {

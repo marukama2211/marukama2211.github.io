@@ -37,11 +37,6 @@ const defaultWebsiteJsonLd = {
 	url: SITE_CONFIG.url,
 	description: SITE_CONFIG.description,
 	inLanguage: 'ja',
-	potentialAction: {
-		'@type': 'SearchAction',
-		target: `${canonicalUrl('/search/', Astro.site)}?q={search_term_string}`,
-		'query-input': 'required name=search_term_string',
-	},
 };
 
 const jsonLdList = structuredData
@@ -52,7 +47,7 @@ const jsonLdList = structuredData
 ---
 
 <!doctype html>
-<html lang="ja" data-theme="dark">
+<html lang="ja">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -81,25 +76,10 @@ const jsonLdList = structuredData
 		<meta name="twitter:title" content={pageTitle} />
 		<meta name="twitter:description" content={description} />
 
-		<Font cssVariable="--font-montserrat" preload />
-		<Font cssVariable="--font-dm-sans" />
+		<Font cssVariable="--font-cormorant" preload />
+		<Font cssVariable="--font-shippori" preload />
 		<Font cssVariable="--font-noto-sans-jp" />
 		<Font cssVariable="--font-jetbrains-mono" />
-
-		<script is:inline>
-			(() => {
-				try {
-					const saved = localStorage.getItem('theme');
-					if (saved === 'light' || saved === 'dark') {
-						document.documentElement.setAttribute('data-theme', saved);
-						return;
-					}
-					if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-						document.documentElement.setAttribute('data-theme', 'light');
-					}
-				} catch {}
-			})();
-		</script>
 
 		{
 			jsonLdList.map((schema) => (

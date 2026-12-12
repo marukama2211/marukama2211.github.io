@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "status": "uninitialized",
-  "fetchedAt": null,
+  "status": "ok",
+  "fetchedAt": "2026-12-12T22:54:26.973Z",
   "repository": {
     "fullName": "marukama2211/marukama2211.github.io",
     "url": "https://github.com/marukama2211/marukama2211.github.io",
-    "stars": null,
-    "forks": null,
-    "watchers": null,
-    "openIssuesCount": null,
+    "stars": 0,
+    "forks": 0,
+    "watchers": 0,
+    "openIssuesCount": 20,
     "latestRelease": null
   }
 }

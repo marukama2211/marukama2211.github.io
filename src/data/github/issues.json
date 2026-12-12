@@ -1,8 +1,354 @@
 {
   "schemaVersion": 1,
-  "status": "uninitialized",
-  "fetchedAt": null,
-  "openCount": null,
-  "closedCount": null,
-  "items": []
+  "status": "ok",
+  "fetchedAt": "2026-12-12T22:54:26.973Z",
+  "openCount": 20,
+  "closedCount": 2,
+  "items": [
+    {
+      "number": 24,
+      "title": "固有ページ追加",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/24",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-04T15:26:41Z",
+      "updatedAt": "2026-12-04T15:26:41Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "特集等、メニュー無し、生成メソッドも分離"
+    },
+    {
+      "number": 23,
+      "title": "エージェント作業の定型確認を自動化する",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/23",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-03T15:22:07Z",
+      "updatedAt": "2026-12-03T15:22:07Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "AGENTS.md にある定型確認や作業手順を見直し、スクリプトやツールで安全に省力化できる項目を検討する。 ## 検討候補 - 作業開始時にブランチ、作業ツリー、`main` との差分、開発サーバーの状態をまとめて表示する - 引き継ぎ時に Git 履歴、ブランチ差分、利用可能な場合は関連PRの情報をまとめて表示する - 必要に応じて `ai-work` の開始・終了手順をスクリプト化する。未…"
+    },
+    {
+      "number": 20,
+      "title": "astro使用ルール",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/20",
+      "state": "open",
+      "labels": [
+        {
+          "name": "documentation",
+          "color": "0075ca"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-03T05:18:20Z",
+      "updatedAt": "2026-12-03T05:18:20Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "エージェントがastro設計を維持するよう明文化 - [ ] 設計 - [ ] 内容 - [ ] 確認"
+    },
+    {
+      "number": 3,
+      "title": "トップページの構造を作る",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/3",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T09:54:14Z",
+      "updatedAt": "2026-12-03T04:48:42Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 19,
+      "title": "本番公開前の最終調整を行う",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/19",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:28:01Z",
+      "updatedAt": "2026-12-02T10:28:04Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 18,
+      "title": "サイト全体の表示・リンクを確認する",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/18",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:27:52Z",
+      "updatedAt": "2026-12-02T10:27:55Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 17,
+      "title": "404ページを作成する",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/17",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:27:45Z",
+      "updatedAt": "2026-12-02T10:27:47Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 16,
+      "title": "SEOとOGPを設定する",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/16",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:27:36Z",
+      "updatedAt": "2026-12-02T10:27:38Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 15,
+      "title": "レスポンシブデザインを完成させる",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/15",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:27:05Z",
+      "updatedAt": "2026-12-02T10:27:08Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 14,
+      "title": "Blog記事のFrontmatterと投稿ルールを整える",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/14",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:26:54Z",
+      "updatedAt": "2026-12-02T10:26:57Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 13,
+      "title": "Blog投稿用のMarkdown構成を整える",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/13",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:26:46Z",
+      "updatedAt": "2026-12-02T10:26:48Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 12,
+      "title": "Blog記事ページを実装する",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/12",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:26:38Z",
+      "updatedAt": "2026-12-02T10:26:41Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 11,
+      "title": "固定ページを実装する",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/11",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:26:29Z",
+      "updatedAt": "2026-12-02T10:26:33Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 10,
+      "title": "トップページをFigmaデザインに合わせて実装する",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/10",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:26:21Z",
+      "updatedAt": "2026-12-02T10:26:24Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 9,
+      "title": "共通レイアウトとナビゲーションを実装する",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/9",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:26:14Z",
+      "updatedAt": "2026-12-02T10:26:17Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 8,
+      "title": "FigmaでBlog記事ページのデザインを完成させる",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/8",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:26:00Z",
+      "updatedAt": "2026-12-02T10:26:03Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 7,
+      "title": "Figmaで固定ページのデザインを完成させる",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/7",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:25:53Z",
+      "updatedAt": "2026-12-02T10:25:55Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 6,
+      "title": "Figmaでトップページのデザインを完成させる",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/6",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:25:44Z",
+      "updatedAt": "2026-12-02T10:25:48Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 5,
+      "title": "Figmaでサイト全体のデザインを設計する",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/5",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:25:36Z",
+      "updatedAt": "2026-12-02T10:25:38Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 4,
+      "title": "Blog一覧を作る",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/4",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:08:39Z",
+      "updatedAt": "2026-12-02T10:08:42Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    }
+  ]
 }
