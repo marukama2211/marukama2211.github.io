@@ -7,13 +7,21 @@
     "node": ">=22.0.0"
   },
   "scripts": {
+    "palette": "node scripts/palette.mjs",
+    "help": "node scripts/palette.mjs --list",
     "dev": "astro dev",
     "dev:stop": "astro dev stop",
+    "check": "astro check",
     "build": "astro check && astro build",
     "build:only": "astro build",
+    "build:base": "SITE_BASE=/test-repo/ astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "sync:github": "node scripts/sync-github.mjs"
+    "sync:github": "node scripts/sync-github.mjs",
+    "verify": "node scripts/verify-dist.mjs",
+    "ci:check": "npm run build && npm run verify",
+    "verify:all": "npm run sync:github && npm run build:base && npm run build && npm run verify",
+    "branch": "node scripts/git-branch.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

@@ -14,6 +14,11 @@ export default defineConfig({
 			filter: (page) => !page.includes('/404'),
 		}),
 	],
+	vite: {
+		build: {
+			cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+		},
+	},
 	markdown: {
 		shikiConfig: {
 			themes: {
@@ -52,6 +57,7 @@ export default defineConfig({
 			cssVariable: '--font-jetbrains-mono',
 			weights: ['400 600'],
 			styles: ['normal'],
+			fallbacks: ['monospace'],
 		},
 	],
 });
