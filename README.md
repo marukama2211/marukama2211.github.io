@@ -3,6 +3,12 @@
 Astro + TypeScript で構築された、**GitHub 連携型テクニカルパブリッシャーサイト**です。  
 独自のユーザー認証・データベース・コメント投稿 API を一切持たず、**GitHub Discussions / Issues / Actions** を疑似バックエンドとして活用し、GitHub Pages 上で静的配信します。
 
+- **公開サイト URL**: https://marukama2211.github.io/
+- **リポジトリ**: https://github.com/marukama2211/marukama2211.github.io
+- **GitHub Discussions**: https://github.com/marukama2211/marukama2211.github.io/discussions
+- **GitHub Issues**: https://github.com/marukama2211/marukama2211.github.io/issues
+- **RSS フィード**: https://marukama2211.github.io/rss.xml
+
 ---
 
 ## 主な特徴
@@ -30,7 +36,11 @@ Astro + TypeScript で構築された、**GitHub 連携型テクニカルパブ�
 │   ├── manifest.webmanifest
 │   └── robots.txt
 ├── scripts/
-│   └── sync-github.mjs         # GitHub GraphQL/REST 同期＆サニタイズスクリプト
+│   ├── git-branch.mjs          # ブランチ一覧・切り替え・新規作成スクリプト
+│   ├── palette.mjs             # 開発用 npm コマンドパレット
+│   ├── sync-github.mjs         # GitHub GraphQL/REST 同期＆サニタイズスクリプト
+│   └── verify-dist.mjs         # dist/ 必須ファイル＆機密混入ゼロ自動検証
+├── AGENTS.md                   # AIエージェント・開発者向けの簡潔な規約
 └── src/
     ├── config/site.ts          # サイト・GitHub・著者・記事マッピングの一元管理設定
     ├── content/blog/           # Markdown 記事
@@ -86,15 +96,30 @@ githubDiscussionId: 1
 
 ---
 
-## ローカル開発コマンド
+## ローカル開発コマンド＆コマンドパレット
 
 Node.js `>=22.23.4`（GitHub Actions 上では Node 24）を推奨します。
 
 ```sh
 npm ci
-npm run dev
-npm run build
+npm run palette    # 対話式コマンドパレット（非TTY時は一覧表示）
+npm run dev        # ローカル開発サーバー起動
+npm run verify:all # 同期・サブパスビルド・本番ビルド・dist/検証を一括実行
 ```
+
+| コマンド | 内容 |
+| --- | --- |
+| `npm run palette` | 対話式の npm コマンドパレットを表示・実行 |
+| `npm run help` | コマンドパレットの一覧のみ表示 |
+| `npm run dev` | Astro ローカル開発サーバーを起動 |
+| `npm run check` | `astro check` による型・テンプレート構文検証 |
+| `npm run build` | `astro check && astro build` で本番ビルド |
+| `npm run verify` | `dist/` の必須ファイル・検索インデックス・機密混入を検証 |
+| `npm run ci:check` | ビルドと成果物検証を一括実行 |
+| `npm run verify:all` | `sync:github` → `build:base` → `build` → `verify` を一括実行 |
+| `npm run branch` | 対話式、または `npm run branch -- <name>` でブランチ切替・新規作成 |
+| `npm run build:base` | `SITE_BASE=/test-repo/` 付きサブパス配信ビルド確認 |
+| `npm run sync:github` | `src/data/github/*.json` を安全に同期 |
 
 GitHub データのローカル同期テスト（公開 API の範囲、または `GITHUB_TOKEN` 環境変数を渡して実行）：
 
