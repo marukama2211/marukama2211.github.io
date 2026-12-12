@@ -1,41 +1,94 @@
-# marukama
+# marukama Technical Publisher
 
-Astro と TypeScript で構築する、ポートフォリオ兼パブリッシングサイトです。作品、ブログ記事、プロフィールを通じて、制作物と開発についての考えを紹介します。なんてな。
+Astro + TypeScript で構築された、**GitHub 連携型テクニカルパブリッシャーサイト**です。  
+独自のユーザー認証・データベース・コメント投稿 API を一切持たず、**GitHub Discussions / Issues / Actions** を疑似バックエンドとして活用し、GitHub Pages 上で静的配信します。
 
-- **公開 URL:** <https://marukama2211.github.io>
-- **主要セクション:** Home、Works、Blog、About
-- **技術基盤:** Astro、静的サイト生成、Content Collections
-- **デザイン方針:** 都会的でシックなダーク基調。チャコールとオフブラックにゴールドをアクセントとして用い、淡いブルーを補助色にします。
+---
 
-## 情報設計
+## 主な特徴
 
-| パス | 内容 |
-| --- | --- |
-| `/` | ブランドステートメント、注目作品、最新記事、Aboutへの導線 |
-| `/works/` | 作品一覧とカテゴリ・技術スタックによる絞り込み |
-| `/works/[slug]/` | 作品の概要、役割、技術、外部リンク、ケーススタディ |
-| `/blog/` | 記事一覧、カテゴリ・タグ絞り込み、検索、ページネーション |
-| `/blog/[slug]/` | 記事本文、目次、日付・読了時間、関連記事、前後記事 |
-| `/about/` | プロフィール、スキル、開発思想、経歴、外部アカウント |
-| `/404` | サイト内の主要ページへ戻れるブランドに沿ったエラーページ |
-| `/rss.xml` | ブログフィード |
+- **ゼロ認証・GitHub 連携コミュニティ**: コメント、リアクション、質問、バグ報告、機能要望はすべて GitHub 側の認証・画面に委譲し、サイト側は安全なキャッシュ JSON を表示します。
+- **GitHub Actions による疑似バックエンド同期**: `discussion` / `discussion_comment` / `issues` / `issue_comment` のイベント駆動、6時間ごとの定期同期（`schedule`）、および手動実行（`workflow_dispatch`）で `src/data/github/*.json` を更新します。
+- **セキュリティ設計**: 外部投稿テキストはすべてサニタイズし、HTML/スクリプトを実行させません。`GITHUB_TOKEN` は Actions 環境内でのみ最小権限で使用し、ブラウザや公開成果物には一切含めません。
+- **エディトリアルデザインシステム**: ダーク基調（`#0E0F11` + ゴールド `#C9A86A`）とライト紙面基調（`#F6F5F0` + ブロンズ `#8C6B2D`）を両立し、FOUC を防ぐテーマ切替と Shiki デュアルテーマに対応しています。
+- **静的検索・SEO・フィード**: ビルド時生成の `/search-index.json` による関連度順検索、`/rss.xml`、`/sitemap-index.xml`、`robots.txt`、JSON-LD 構造化データを完備しています。
 
-## 設計・コンテンツ方針
+---
 
-- Astro の静的出力を基本とし、GitHub Pages で配信します。
-- ブログと作品は Zod スキーマで検証する Content Collections として管理します。`draft: true` の項目は本番出力から除外します。
-- ブラウザー JavaScript は使わないことを基本とし、検索やコピーなど操作が必要な機能に限って小さく追加します。
-- セマンティック HTML、キーボード操作、明瞭なフォーカス表示、十分なコントラストを備えます。
-- ページ固有の SEO メタデータ、OGP、canonical URL、構造化データ、サイトマップ、robots.txt、RSS を提供します。
-- 長文本文は可読性を優先し、目次、コード、引用、表、画像を一貫したスタイルで表示します。
+## ディレクトリ構成
 
-## デザイン基準
+```text
+.
+├── .github/
+│   ├── ISSUE_TEMPLATE/         # Issue Forms（バグ報告・機能リクエスト・Discussions導線）
+│   └── workflows/
+│       ├── deploy.yml          # GitHub Pages ビルド・デプロイ
+│       └── sync-github.yml     # GitHub Discussions/Issues/統計の同期
+├── public/
+│   ├── images/covers/          # 記事アイキャッチSVG
+│   ├── favicon.svg
+│   ├── manifest.webmanifest
+│   └── robots.txt
+├── scripts/
+│   └── sync-github.mjs         # GitHub GraphQL/REST 同期＆サニタイズスクリプト
+└── src/
+    ├── config/site.ts          # サイト・GitHub・著者・記事マッピングの一元管理設定
+    ├── content/blog/           # Markdown 記事
+    ├── data/github/            # 同期されたキャッシュJSON（4ファイル）
+    ├── layouts/BaseLayout.astro
+    ├── lib/                    # URL・記事集計・GitHubデータ読み込みヘルパー
+    ├── pages/                  # 各ルート（/, /blog/, /categories/, /tags/, /archive/, /search/, /community/, /about/, /404, /rss.xml, /search-index.json）
+    ├── styles/                 # tokens.css / global.css
+    └── types/github.ts         # JSON スキーマ型定義
+```
 
-UI は CSS Custom Properties による共有トークンを使用します。基本色は背景 `#0E0F11`、カード `#16181C` / `#1E2026`、本文 `#F3F4F6`、補助テキスト `#A1A1AA` / `#71717A`、アクセントはゴールド `#C9A86A` と淡いブルー `#8BAEC9` です。タイポグラフィ、4px 基準の余白、境界線、角丸、影、フォーカス、レスポンシブ幅も共通トークンとして管理します。長文記事本文の最大幅は 720px、一覧系は 1120px を目安とします。
+---
 
-## 開発
+## セットアップ・公開手順
 
-Node.js `>=22.23.4` が必要です。
+### 1. 設定ファイルの確認（`src/config/site.ts` / `astro.config.mjs`）
+
+`src/config/site.ts` にサイト名、URL、GitHub ユーザー名・リポジトリ名、Discussions カテゴリ、著者プロフィールが集約されています。
+
+- ユーザーサイト（`https://<user>.github.io/`）で公開する場合：`astro.config.mjs` の `base` は `/` のままにします。
+- リポジトリ名ベースの URL（`https://<user>.github.io/<repo>/`）で公開する場合：`SITE_BASE=/<repo>/` を環境変数で渡すか、`astro.config.mjs` の `basePath` を設定します。
+- カスタムドメインを使う場合：`public/CNAME` を配置し、`SITE_URL` にカスタムドメインを設定します。
+
+### 2. GitHub リポジトリ側の設定
+
+1. **GitHub Pages の有効化**  
+   リポジトリの **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選択します。
+2. **GitHub Discussions の有効化とカテゴリ作成**  
+   **Settings → General → Features → Discussions** にチェックを入れ、以下のカテゴリを用意します：
+   - `General`（一般的な話題）
+   - `Questions`（質問）
+   - `Ideas`（アイデア・改善提案）
+   - `Show and tell`（作品紹介）
+   - `Feedback`（サイトへの感想）
+3. **Actions 権限の確認**  
+   **Settings → Actions → General → Workflow permissions** で、`sync-github.yml` がキャッシュ JSON を自動コミットできるよう、ワークフローごとの権限付与が許可されていることを確認してください。
+
+### 3. 記事と GitHub Discussion の紐付け
+
+記事のフロントマターに `githubDiscussionId`（Discussion 番号）または `githubIssueNumber` を記載するか、`src/config/site.ts` の `ARTICLE_GITHUB_MAP` に記述します。
+
+```yaml
+---
+title: 記事タイトル
+description: 記事の概要
+publishDate: 2026-12-10
+category: Architecture
+tags:
+  - Astro
+githubDiscussionId: 1
+---
+```
+
+---
+
+## ローカル開発コマンド
+
+Node.js `>=22.23.4`（GitHub Actions 上では Node 24）を推奨します。
 
 ```sh
 npm ci
@@ -43,20 +96,10 @@ npm run dev
 npm run build
 ```
 
-`npm run dev -- --background` でプレビューサーバーをバックグラウンド起動し、停止には `npm run dev:stop` を使います。サイトに影響する変更の完了条件は `npm run build` の成功です。
+GitHub データのローカル同期テスト（公開 API の範囲、または `GITHUB_TOKEN` 環境変数を渡して実行）：
 
-## ディレクトリ
+```sh
+GITHUB_TOKEN=your_token_only_in_local_env npm run sync:github
+```
 
-- `src/pages/`: ページとファイルベースのルート
-- `src/layouts/`: ページ間で共有するレイアウト
-- `src/components/`: 再利用可能な Astro コンポーネント
-- `src/content/`: ブログ・作品コンテンツ
-- `src/assets/`: ビルド時に処理する画像などの素材
-- `public/`: そのまま公開する静的ファイル
-- `docs/archive/`: アーカイブした設計資料
-
-## 現在の実装状況
-
-現在の実装には Home、ブログ一覧・詳細、ブログ Content Collection、共通レイアウトとページタイトルがあります。Works、About、404、検索、ページネーション、記事メタデータ拡張、作品コレクション、包括的 SEO とフィードは、上記のサイト仕様に向けた後続実装項目です。仕様と実装済みの範囲を混同しないでください。
-
-詳細な開発・Git・デザイン・品質ルールは [`AGENTS.md`](./AGENTS.md) を参照してください。
+> **注意**: Personal Access Token をソースコードやリポジトリ内のファイルに絶対に埋め込まないでください。
