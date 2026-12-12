@@ -1,0 +1,175 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { AUTHOR_CONFIG, GITHUB_CONFIG, SITE_CONFIG } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
+
+const personJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: AUTHOR_CONFIG.name,
+	alternateName: AUTHOR_CONFIG.handle,
+	description: AUTHOR_CONFIG.bio,
+	url: SITE_CONFIG.url,
+	sameAs: AUTHOR_CONFIG.links.map((l) => l.href),
+};
+---
+
+<BaseLayout
+	title="About"
+	description={`${AUTHOR_CONFIG.name} と本テクニカルパブリッシャーの設計思想・技術構成について。`}
+	activeNav="about"
+	structuredData={personJsonLd}
+>
+	<div class="container page-wrap">
+		<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
+
+		<header class="about-hero">
+			<img
+				src={AUTHOR_CONFIG.avatarUrl}
+				alt={`${AUTHOR_CONFIG.name} のプロフィール画像`}
+				width="88"
+				height="88"
+			/>
+			<div>
+				<p class="eyebrow">AUTHOR &amp; PUBLICATION</p>
+				<h1>{AUTHOR_CONFIG.name}</h1>
+				<p class="about-role">{AUTHOR_CONFIG.role} · {AUTHOR_CONFIG.location}</p>
+				<p class="about-bio">{AUTHOR_CONFIG.bio}</p>
+			</div>
+		</header>
+
+		<div class="about-grid">
+			<section class="about-card">
+				<h2>このメディアについて</h2>
+				<p>
+					{SITE_CONFIG.editionTitle} は、ソフトウェア設計、Webフロントエンド、3Dグラフィックス、CLIツールの開発記録や実験結果をまとめた個人テクニカルパブリッシャーです。
+				</p>
+				<p>
+					独自のユーザー認証やコメントAPI、外部データベースを一切持たず、GitHub Pages
+					による静的配信と GitHub Actions / Discussions / Issues
+					の連携だけで参加型メディアを構成しています。
+				</p>
+			</section>
+
+			<section class="about-card">
+				<h2>技術スタック</h2>
+				<ul>
+					<li><strong>Frontend / SSG:</strong> Astro, TypeScript, CSS Custom Properties</li>
+					<li><strong>Content:</strong> Astro Content Collections (Markdown + Zod)</li>
+					<li><strong>Syntax Highlight:</strong> Shiki (Dual Light/Dark Theme)</li>
+					<li><strong>Pseudo-Backend:</strong> GitHub Actions + GraphQL/REST API + JSON Cache</li>
+					<li><strong>Community:</strong> GitHub Discussions &amp; Issue Forms</li>
+					<li><strong>Hosting:</strong> GitHub Pages</li>
+				</ul>
+			</section>
+
+			<section class="about-card">
+				<h2>外部リンク・連絡窓口</h2>
+				<div class="about-links">
+					{
+						AUTHOR_CONFIG.links.map((link) => (
+							<a class="btn" href={link.href} target="_blank" rel="noopener noreferrer">
+								{link.label} ↗
+							</a>
+						))
+					}
+					<a class="btn" href={GITHUB_CONFIG.discussionsUrl} target="_blank" rel="noopener noreferrer">
+						GitHub Discussions ↗
+					</a>
+					<a class="btn btn--primary" href={withBase('/community/')}>
+						Community Hub を見る
+					</a>
+				</div>
+			</section>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.page-wrap {
+		padding-top: var(--space-8);
+		max-width: 920px;
+	}
+
+	.about-hero {
+		display: flex;
+		gap: var(--space-6);
+		align-items: center;
+		padding: var(--space-8);
+		border-radius: var(--radius-md);
+		border: 1px solid var(--border-strong);
+		background: var(--bg-surface-1);
+		margin-bottom: var(--space-8);
+	}
+
+	.about-hero img {
+		border-radius: 50%;
+		border: 2px solid var(--accent-gold);
+		flex-shrink: 0;
+	}
+
+	.about-hero h1 {
+		margin: var(--space-2) 0 var(--space-1);
+		font-family: var(--font-display);
+		font-size: var(--text-3xl);
+	}
+
+	.about-role {
+		margin: 0 0 var(--space-3);
+		font-size: var(--text-sm);
+		color: var(--accent-gold);
+		font-weight: 600;
+	}
+
+	.about-bio {
+		margin: 0;
+		color: var(--ink-secondary);
+		font-size: var(--text-sm);
+	}
+
+	.about-grid {
+		display: grid;
+		gap: var(--space-5);
+	}
+
+	.about-card {
+		padding: var(--space-6);
+		border-radius: var(--radius-md);
+		border: 1px solid var(--border-subtle);
+		background: var(--bg-surface-1);
+	}
+
+	.about-card h2 {
+		margin: 0 0 var(--space-3);
+		font-family: var(--font-display);
+		font-size: var(--text-xl);
+	}
+
+	.about-card p,
+	.about-card li {
+		color: var(--ink-secondary);
+		font-size: var(--text-sm);
+	}
+
+	.about-card ul {
+		margin: 0;
+		padding-left: var(--space-5);
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+	}
+
+	.about-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+	}
+
+	@media (max-width: 640px) {
+		.about-hero {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+</style>

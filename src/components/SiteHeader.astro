@@ -1,0 +1,307 @@
+---
+import { NAV_LINKS, SITE_CONFIG, GITHUB_CONFIG } from '../config/site';
+import { withBase } from '../lib/url';
+
+interface Props {
+	activeNav?: string;
+}
+
+const { activeNav } = Astro.props;
+---
+
+<header class="site-header">
+	<div class="container site-header__inner">
+		<a class="site-brand" href={withBase('/')} aria-label={`${SITE_CONFIG.name} ホーム`}>
+			<span class="site-brand__mark" aria-hidden="true">m.</span>
+			<span class="site-brand__text">
+				<strong>{SITE_CONFIG.name}</strong>
+				<span class="site-brand__edition">Technical Publisher</span>
+			</span>
+		</a>
+
+		<nav class="site-nav" aria-label="メインナビゲーション">
+			{
+				NAV_LINKS.map((item) => (
+					<a
+						href={withBase(item.href)}
+						class:list={['site-nav__link', { 'is-active': activeNav === item.key }]}
+						aria-current={activeNav === item.key ? 'page' : undefined}
+					>
+						{item.label}
+					</a>
+				))
+			}
+		</nav>
+
+		<div class="site-header__actions">
+			<button
+				type="button"
+				class="theme-toggle"
+				data-theme-toggle
+				aria-label="カラーテーマを切り替え"
+				title="ライト／ダークモード切替"
+			>
+				<span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+				<span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+				<span class="theme-toggle__label" data-theme-label>Theme</span>
+			</button>
+
+			<a
+				class="header-gh-link"
+				href={GITHUB_CONFIG.repoUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="GitHubリポジトリを開く"
+			>
+				GitHub ↗
+			</a>
+
+			<details class="mobile-menu">
+				<summary class="mobile-menu__trigger" aria-label="メニューを開く">
+					<span>Menu</span>
+				</summary>
+				<nav class="mobile-menu__panel" aria-label="モバイルナビゲーション">
+					{
+						NAV_LINKS.map((item) => (
+							<a
+								href={withBase(item.href)}
+								class:list={['mobile-menu__link', { 'is-active': activeNav === item.key }]}
+								aria-current={activeNav === item.key ? 'page' : undefined}
+							>
+								{item.label}
+							</a>
+						))
+					}
+					<a
+						href={GITHUB_CONFIG.discussionsUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mobile-menu__link"
+					>
+						GitHub Discussions ↗
+					</a>
+				</nav>
+			</details>
+		</div>
+	</div>
+</header>
+
+<script is:inline>
+	(() => {
+		const btn = document.querySelector('[data-theme-toggle]');
+		const label = document.querySelector('[data-theme-label]');
+		const root = document.documentElement;
+
+		function updateLabel(theme) {
+			if (label) label.textContent = theme === 'light' ? 'Light' : 'Dark';
+		}
+
+		updateLabel(root.getAttribute('data-theme') || 'dark');
+
+		btn?.addEventListener('click', () => {
+			const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+			const next = current === 'light' ? 'dark' : 'light';
+			root.setAttribute('data-theme', next);
+			try {
+				localStorage.setItem('theme', next);
+			} catch {}
+			updateLabel(next);
+		});
+	})();
+</script>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 40;
+		border-bottom: 1px solid var(--border-subtle);
+		background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+		backdrop-filter: blur(12px);
+	}
+
+	.site-header__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-4);
+		min-height: var(--header-height);
+	}
+
+	.site-brand {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-3);
+		text-decoration: none;
+		flex-shrink: 0;
+	}
+
+	.site-brand__mark {
+		display: grid;
+		place-items: center;
+		width: 2.15rem;
+		height: 2.15rem;
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--accent-gold);
+		background: var(--accent-gold-tint);
+		color: var(--accent-gold);
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 0.95rem;
+		letter-spacing: -0.04em;
+	}
+
+	.site-brand__text {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.15;
+	}
+
+	.site-brand__text strong {
+		font-family: var(--font-display);
+		font-size: 0.95rem;
+		letter-spacing: -0.03em;
+	}
+
+	.site-brand__edition {
+		font-size: 0.68rem;
+		color: var(--ink-muted);
+		letter-spacing: 0.04em;
+	}
+
+	.site-nav {
+		display: flex;
+		align-items: center;
+		gap: var(--space-5);
+	}
+
+	.site-nav__link {
+		position: relative;
+		padding-block: 0.45rem;
+		font-size: var(--text-sm);
+		color: var(--ink-secondary);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.site-nav__link:hover,
+	.site-nav__link.is-active {
+		color: var(--ink-primary);
+	}
+
+	.site-nav__link.is-active::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -1px;
+		height: 2px;
+		background: var(--accent-gold);
+	}
+
+	.site-header__actions {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+	}
+
+	.theme-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.38rem 0.65rem;
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border-subtle);
+		background: var(--bg-surface-1);
+		color: var(--ink-secondary);
+		font-size: var(--text-xs);
+		cursor: pointer;
+	}
+
+	.theme-toggle:hover {
+		border-color: var(--accent-gold);
+		color: var(--accent-gold);
+	}
+
+	:global(html[data-theme='dark']) .theme-toggle__icon--sun {
+		display: none;
+	}
+	:global(html[data-theme='light']) .theme-toggle__icon--moon {
+		display: none;
+	}
+
+	.header-gh-link {
+		padding: 0.38rem 0.7rem;
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border-subtle);
+		font-size: var(--text-xs);
+		font-weight: 600;
+		color: var(--ink-secondary);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.header-gh-link:hover {
+		border-color: var(--accent-gold);
+		color: var(--accent-gold);
+	}
+
+	.mobile-menu {
+		display: none;
+		position: relative;
+	}
+
+	.mobile-menu__trigger {
+		list-style: none;
+		padding: 0.38rem 0.7rem;
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border-strong);
+		background: var(--bg-surface-1);
+		font-size: var(--text-xs);
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.mobile-menu__trigger::-webkit-details-marker {
+		display: none;
+	}
+
+	.mobile-menu__panel {
+		position: absolute;
+		right: 0;
+		top: calc(100% + 0.5rem);
+		width: 14rem;
+		padding: var(--space-2);
+		border-radius: var(--radius-md);
+		border: 1px solid var(--border-strong);
+		background: var(--bg-surface-1);
+		box-shadow: var(--shadow-card);
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+	}
+
+	.mobile-menu__link {
+		padding: 0.5rem 0.75rem;
+		border-radius: var(--radius-sm);
+		font-size: var(--text-sm);
+		color: var(--ink-secondary);
+		text-decoration: none;
+	}
+
+	.mobile-menu__link:hover,
+	.mobile-menu__link.is-active {
+		background: var(--accent-gold-tint);
+		color: var(--accent-gold);
+	}
+
+	@media (max-width: 920px) {
+		.site-nav,
+		.header-gh-link {
+			display: none;
+		}
+		.mobile-menu {
+			display: block;
+		}
+	}
+</style>

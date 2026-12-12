@@ -1,0 +1,52 @@
+---
+import { GITHUB_CONFIG } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout title="404 Not Found" description="お探しのページが見つかりませんでした。">
+	<div class="container not-found">
+		<p class="eyebrow">HTTP 404</p>
+		<h1>ページが見つかりません</h1>
+		<p>
+			URL が変更されたか、記事が移動した可能性があります。トップページや記事検索から目的のページをお探しください。
+		</p>
+		<div class="not-found__actions">
+			<a class="btn btn--primary" href={withBase('/')}>トップへ戻る</a>
+			<a class="btn" href={withBase('/blog/')}>記事一覧</a>
+			<a class="btn" href={withBase('/search/')}>記事検索</a>
+			<a
+				class="btn"
+				href={GITHUB_CONFIG.newBugIssueUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				リンク切れを報告 ↗
+			</a>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.not-found {
+		padding-block: clamp(4rem, 12vw, 8rem);
+		max-width: 640px;
+	}
+
+	.not-found h1 {
+		margin: var(--space-3) 0;
+		font-family: var(--font-display);
+		font-size: clamp(2rem, 5vw, 3.25rem);
+	}
+
+	.not-found p {
+		color: var(--ink-secondary);
+	}
+
+	.not-found__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin-top: var(--space-6);
+	}
+</style>
