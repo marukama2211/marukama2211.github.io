@@ -46,25 +46,6 @@ const categories = (Object.keys(CATEGORY_META) as ArticleCategory[]).map((cat) =
 </BaseLayout>
 
 <style>
-	.page-wrap {
-		padding-top: var(--space-8);
-	}
-
-	.page-head {
-		margin-bottom: var(--space-8);
-	}
-
-	.page-head h1 {
-		margin: var(--space-2) 0 var(--space-3);
-		font-family: var(--font-display);
-		font-size: clamp(2rem, 4vw, 3rem);
-	}
-
-	.page-head p {
-		margin: 0;
-		color: var(--ink-secondary);
-	}
-
 	.cat-grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));

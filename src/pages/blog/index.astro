@@ -246,24 +246,11 @@ const perPage = SITE_CONFIG.postsPerPage;
 </script>
 
 <style>
-	.page-wrap {
-		padding-top: var(--space-8);
-	}
-
-	.page-head {
-		margin-bottom: var(--space-8);
-	}
-
 	.page-head h1 {
-		margin: var(--space-2) 0 var(--space-3);
-		font-family: var(--font-display);
-		font-size: clamp(2rem, 4vw, 3rem);
 		letter-spacing: -0.03em;
 	}
 
 	.page-head p {
-		margin: 0;
-		color: var(--ink-secondary);
 		max-width: 60ch;
 	}
 
@@ -322,12 +309,6 @@ const perPage = SITE_CONFIG.postsPerPage;
 		font-size: var(--text-xs);
 		font-weight: 600;
 		padding: 0;
-	}
-
-	.articles-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-5);
 	}
 
 	.empty-filter {
