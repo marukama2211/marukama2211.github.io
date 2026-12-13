@@ -39,7 +39,9 @@ Astro + TypeScript で構築された、**GitHub 連携型テクニカルパブ�
 │   ├── git-branch.mjs          # ブランチ一覧・切り替え・新規作成スクリプト
 │   ├── palette.mjs             # 開発用 npm コマンドパレット
 │   ├── sync-github.mjs         # GitHub GraphQL/REST 同期＆サニタイズスクリプト
-│   └── verify-dist.mjs         # dist/ 必須ファイル＆機密混入ゼロ自動検証
+│   ├── verify-dist.mjs         # dist/ 必須ファイル＆機密混入ゼロ自動検証
+│   ├── audit-contrast.mjs      # WCAG コントラスト比の自動監査
+│   └── audit-css-dup.mjs       # .astro 間の重複クラス定義レポート
 ├── AGENTS.md                   # AIエージェント・開発者向けの簡潔な規約
 └── src/
     ├── config/site.ts          # サイト・GitHub・著者・記事マッピングの一元管理設定
@@ -115,6 +117,8 @@ npm run verify:all # 同期・サブパスビルド・本番ビルド・dist/検
 | `npm run check` | `astro check` による型・テンプレート構文検証 |
 | `npm run build` | `astro check && astro build` で本番ビルド |
 | `npm run verify` | `dist/` の必須ファイル・検索インデックス・機密混入を検証 |
+| `npm run audit:contrast` | トークンから実際の文字色/背景ペアの WCAG コントラスト比を検証 |
+| `npm run audit:css` | `.astro` 間で重複定義されたクラスセレクタをレポート |
 | `npm run ci:check` | ビルドと成果物検証を一括実行 |
 | `npm run verify:all` | `sync:github` → `build:base` → `build` → `verify` を一括実行 |
 | `npm run branch` | 対話式、または `npm run branch -- <name>` でブランチ切替・新規作成 |
