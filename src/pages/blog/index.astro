@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import ArticleCard from '../../components/ArticleCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Dropdown from '../../components/Dropdown.astro';
 import { CATEGORY_META, SITE_CONFIG, type ArticleCategory } from '../../config/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
@@ -44,36 +45,48 @@ const perPage = SITE_CONFIG.postsPerPage;
 				</div>
 
 				<div class="control-group">
-					<label for="filter-category">カテゴリ</label>
-					<select id="filter-category" data-filter-category>
-						<option value="all">すべて</option>
-						{
-							categories.map((cat) => (
-								<option value={cat}>
-									{cat} ({CATEGORY_META[cat].labelJa})
-								</option>
-							))
-						}
-					</select>
+					<label id="filter-category-label">カテゴリ</label>
+					<Dropdown
+						id="filter-category"
+						ariaLabel="カテゴリで絞り込み"
+						data-filter="category"
+						options={[
+							{ value: 'all', label: 'すべて' },
+							...categories.map((cat) => ({
+								value: cat,
+								label: `${cat} (${CATEGORY_META[cat].labelJa})`,
+							})),
+						]}
+					/>
 				</div>
 
 				<div class="control-group">
-					<label for="filter-tag">タグ</label>
-					<select id="filter-tag" data-filter-tag>
-						<option value="all">すべて</option>
-						{allTags.map((tag) => <option value={tag}>#{tag}</option>)}
-					</select>
+					<label id="filter-tag-label">タグ</label>
+					<Dropdown
+						id="filter-tag"
+						ariaLabel="タグで絞り込み"
+						data-filter="tag"
+						options={[
+							{ value: 'all', label: 'すべて' },
+							...allTags.map((tag) => ({ value: tag, label: `#${tag}` })),
+						]}
+					/>
 				</div>
 
 				<div class="control-group">
-					<label for="filter-sort">並び替え</label>
-					<select id="filter-sort" data-filter-sort>
-						<option value="newest">公開日が新しい順</option>
-						<option value="updated">更新日が新しい順</option>
-						<option value="oldest">公開日が古い順</option>
-						<option value="reading-asc">読了時間が短い順</option>
-						<option value="reading-desc">読了時間が長い順</option>
-					</select>
+					<label id="filter-sort-label">並び替え</label>
+					<Dropdown
+						id="filter-sort"
+						ariaLabel="並び替え"
+						data-filter="sort"
+						options={[
+							{ value: 'newest', label: '公開日が新しい順' },
+							{ value: 'updated', label: '更新日が新しい順' },
+							{ value: 'oldest', label: '公開日が古い順' },
+							{ value: 'reading-asc', label: '読了時間が短い順' },
+							{ value: 'reading-desc', label: '読了時間が長い順' },
+						]}
+					/>
 				</div>
 			</div>
 
@@ -132,9 +145,9 @@ const perPage = SITE_CONFIG.postsPerPage;
 		const perPage = Number(list.getAttribute('data-per-page') || '8');
 
 		const queryInput = document.querySelector('[data-filter-query]');
-		const catSelect = document.querySelector('[data-filter-category]');
-		const tagSelect = document.querySelector('[data-filter-tag]');
-		const sortSelect = document.querySelector('[data-filter-sort]');
+		const catSelect = document.querySelector('[data-filter="category"]');
+		const tagSelect = document.querySelector('[data-filter="tag"]');
+		const sortSelect = document.querySelector('[data-filter="sort"]');
 		const countEl = document.querySelector('[data-result-count]');
 		const resetBtn = document.querySelector('[data-filter-reset]');
 		const emptyEl = document.querySelector('[data-empty-state]');
@@ -272,18 +285,13 @@ const perPage = SITE_CONFIG.postsPerPage;
 		font-weight: 600;
 	}
 
-	.control-group input,
-	.control-group select {
+	.control-group input {
 		width: 100%;
 		padding: 0.52rem 0.7rem;
 		border-radius: var(--radius-sm);
 		border: 1px solid var(--border-strong);
 		background: var(--bg-page);
 		font-size: var(--text-sm);
-	}
-
-	.control-group select {
-		padding-right: 2.2rem;
 	}
 
 	.controls__status {
