@@ -237,11 +237,12 @@ const { activeNav } = Astro.props;
 
 	.mobile-menu__panel {
 		position: fixed;
-		inset: 0;
-		width: 100vw;
-		height: 100dvh;
+		top: var(--header-height);
+		left: 0;
+		right: 0;
+		bottom: 0;
 		z-index: 1;
-		padding: calc(var(--header-height) + var(--space-10)) var(--space-6) var(--space-10);
+		padding: var(--space-10) var(--space-6) var(--space-10);
 		background: var(--bg-page);
 		display: flex;
 		flex-direction: column;
@@ -254,7 +255,7 @@ const { activeNav } = Astro.props;
 	.mobile-menu__panel::before {
 		content: '';
 		position: absolute;
-		top: var(--header-height);
+		top: 0;
 		left: 50%;
 		transform: translateX(-50%);
 		width: 3rem;
