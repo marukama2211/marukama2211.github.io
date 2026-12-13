@@ -119,6 +119,7 @@ npm run verify:all # 同期・サブパスビルド・本番ビルド・dist/検
 | `npm run verify` | `dist/` の必須ファイル・検索インデックス・機密混入を検証 |
 | `npm run audit:contrast` | トークンから実際の文字色/背景ペアの WCAG コントラスト比を検証 |
 | `npm run audit:css` | `.astro` 間で重複定義されたクラスセレクタをレポート |
+| `npm run post` | 記事雛形（frontmatter 済み .md）を `npm run post -- "タイトル" --category <c>` で生成 |
 | `npm run ci:check` | ビルドと成果物検証を一括実行 |
 | `npm run verify:all` | `sync:github` → `build:base` → `build` → `verify` を一括実行 |
 | `npm run branch` | 対話式、または `npm run branch -- <name>` でブランチ切替・新規作成 |

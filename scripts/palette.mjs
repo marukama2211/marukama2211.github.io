@@ -86,6 +86,13 @@ const COMMANDS = [
 		cmd: 'npm run audit:css',
 		note: '.astro 複数ファイルで重複定義されたクラスセレクタを一覧表示します',
 	},
+	{
+		key: '12',
+		script: 'post',
+		label: '記事雛形の生成',
+		cmd: 'npm run post',
+		note: 'npm run post -- "タイトル" --category Engineering --tags a,b で frontmatter 済み .md を作成します',
+	},
 ];
 
 function printPalette() {

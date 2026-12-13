@@ -1,6 +1,6 @@
 ---
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { GITHUB_CONFIG } from '../config/site';
+import { GITHUB_CONFIG, SITE_CONFIG } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatShortDate } from '../lib/content';
 import {
@@ -44,6 +44,17 @@ const syncedLabel = formatSyncedAt(stats.fetchedAt ?? discussions.fetchedAt ?? i
 			</p>
 		</header>
 
+		<section class="rss-subscribe" aria-label="RSS購読">
+			<div class="rss-subscribe__info">
+				<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+					<path d="M4 4a16 16 0 0 1 16 16h-3A13 13 0 0 0 4 7V4Zm0 6a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7v-3Zm2 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z" />
+				</svg>
+				<span>RSSフィードで更新を購読できます。</span>
+			</div>
+			<code class="rss-subscribe__url">{SITE_CONFIG.url}/rss.xml</code>
+			<button type="button" class="btn rss-copy" data-rss-copy>URLをコピー</button>
+		</section>
+
 		<section class="stats-grid" aria-label="リポジトリ統計">
 			<div class="stat-card">
 				<span>Repository Stars</span>
@@ -81,7 +92,7 @@ const syncedLabel = formatSyncedAt(stats.fetchedAt ?? discussions.fetchedAt ?? i
 			)
 		}
 
-		<section class="section" aria-labelledby="participate-heading">
+		<section class="community-section" aria-labelledby="participate-heading">
 			<h2 id="participate-heading">参加・報告の窓口</h2>
 			<div class="action-grid">
 				<div class="action-card">
@@ -123,7 +134,7 @@ const syncedLabel = formatSyncedAt(stats.fetchedAt ?? discussions.fetchedAt ?? i
 			</div>
 		</section>
 
-		<section class="section" aria-labelledby="disc-cat-heading">
+		<section class="community-section" aria-labelledby="disc-cat-heading">
 			<h2 id="disc-cat-heading">Discussions カテゴリ構成</h2>
 			<div class="cat-grid">
 				{
@@ -141,7 +152,7 @@ const syncedLabel = formatSyncedAt(stats.fetchedAt ?? discussions.fetchedAt ?? i
 		</section>
 
 		<div class="two-col">
-			<section class="section" aria-labelledby="recent-disc-heading">
+			<section class="community-section" aria-labelledby="recent-disc-heading">
 				<div class="list-head">
 					<h2 id="recent-disc-heading">最新の Discussions</h2>
 					<a href={GITHUB_CONFIG.discussionsUrl} target="_blank" rel="noopener noreferrer">
@@ -180,7 +191,7 @@ const syncedLabel = formatSyncedAt(stats.fetchedAt ?? discussions.fetchedAt ?? i
 				}
 			</section>
 
-			<section class="section" aria-labelledby="open-issues-heading">
+			<section class="community-section" aria-labelledby="open-issues-heading">
 				<div class="list-head">
 					<h2 id="open-issues-heading">未解決の Issues</h2>
 					<a href={GITHUB_CONFIG.issuesUrl} target="_blank" rel="noopener noreferrer">
@@ -225,32 +236,12 @@ const syncedLabel = formatSyncedAt(stats.fetchedAt ?? discussions.fetchedAt ?? i
 </BaseLayout>
 
 <style>
-	.page-wrap {
-		padding-top: var(--space-8);
-	}
-
-	.page-head {
-		margin-bottom: var(--space-8);
-	}
-
 	.page-head__top {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-3);
-	}
-
-	.page-head h1 {
-		margin: var(--space-2) 0 var(--space-3);
-		font-family: var(--font-display);
-		font-size: clamp(2rem, 4vw, 3rem);
-	}
-
-	.page-head p {
-		margin: 0;
-		color: var(--ink-secondary);
-		max-width: 68ch;
 	}
 
 	.stats-grid {
@@ -281,6 +272,37 @@ const syncedLabel = formatSyncedAt(stats.fetchedAt ?? discussions.fetchedAt ?? i
 		color: var(--accent-gold-hover);
 	}
 
+	.rss-subscribe {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-3) var(--space-4);
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border-subtle);
+		background: var(--bg-inset);
+		font-size: var(--text-sm);
+		margin-bottom: var(--space-8);
+	}
+
+	.rss-subscribe__info {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		color: var(--ink-secondary);
+	}
+
+	.rss-subscribe__info svg {
+		color: var(--accent-gold);
+	}
+
+	.rss-subscribe__url {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--ink-secondary);
+		overflow-wrap: anywhere;
+	}
+
 	.release-bar {
 		display: flex;
 		flex-wrap: wrap;
@@ -299,11 +321,15 @@ const syncedLabel = formatSyncedAt(stats.fetchedAt ?? discussions.fetchedAt ?? i
 		font-weight: 600;
 	}
 
-	.section {
+	.community-section {
 		margin-top: var(--space-10);
 	}
 
-	.section h2 {
+	.page-head p {
+		max-width: 68ch;
+	}
+
+	.community-section h2 {
 		margin: 0 0 var(--space-4);
 		font-family: var(--font-display);
 		font-size: var(--text-xl);
@@ -419,16 +445,6 @@ const syncedLabel = formatSyncedAt(stats.fetchedAt ?? discussions.fetchedAt ?? i
 		color: var(--ink-muted);
 	}
 
-	.feed-stat {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.3rem;
-	}
-
-	.feed-stat svg {
-		color: var(--accent-gold);
-	}
-
 	.feed-item a {
 		font-weight: 600;
 		font-size: var(--text-sm);
@@ -468,3 +484,22 @@ const syncedLabel = formatSyncedAt(stats.fetchedAt ?? discussions.fetchedAt ?? i
 		}
 	}
 </style>
+
+<script is:inline>
+	(() => {
+		const button = document.querySelector('[data-rss-copy]');
+		if (!button) return;
+		const url = button.previousElementSibling?.textContent?.trim();
+		button.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(url);
+				button.textContent = 'コピーしました';
+			} catch {
+				button.textContent = 'コピーできません';
+			}
+			setTimeout(() => {
+				button.textContent = 'URLをコピー';
+			}, 2000);
+		});
+	})();
+</script>

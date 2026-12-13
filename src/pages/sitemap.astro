@@ -1,0 +1,151 @@
+---
+import { getCollection } from 'astro:content';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CATEGORY_META } from '../config/site';
+import { formatShortDate, slugifyTerm, sortByPublishDesc } from '../lib/content';
+import { withBase } from '../lib/url';
+
+const posts = sortByPublishDesc(await getCollection('blog', ({ data }) => !data.draft));
+
+const categories = [...new Set(posts.map((post) => post.data.category))];
+const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a, b) =>
+	a.localeCompare(b, 'ja'),
+);
+
+const sections = [
+	{
+		heading: '固定ページ',
+		links: [
+			{ label: 'ホーム', href: '/' },
+			{ label: 'Articles（記事一覧）', href: '/blog/' },
+			{ label: 'Archive（年別アーカイブ）', href: '/archive/' },
+			{ label: 'Community', href: '/community/' },
+			{ label: 'About', href: '/about/' },
+			{ label: 'RSS Feed', href: '/rss.xml' },
+		],
+	},
+];
+---
+
+<BaseLayout
+	title="Sitemap"
+	description="サイト全体のページ・記事・カテゴリ・タグの一覧。"
+	activeNav="sitemap"
+>
+	<div class="container page-wrap">
+		<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Sitemap' }]} />
+
+		<header class="page-head">
+			<p class="eyebrow">SITE MAP</p>
+			<h1>サイトマップ</h1>
+			<p>公開中の全 {posts.length} 本の記事と、サイト内の全ページへの入口です。</p>
+		</header>
+
+		<div class="sitemap-sections">
+			{
+				sections.map((section) => (
+					<section class="sitemap-section" aria-label={section.heading}>
+						<h2>{section.heading}</h2>
+						<ul>
+							{section.links.map((link) => (
+								<li>
+									<a href={withBase(link.href)}>{link.label}</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				))
+			}
+
+			<section class="sitemap-section" aria-label="記事">
+				<h2>記事 ({posts.length})</h2>
+				<ul>
+					{
+						posts.map((post) => (
+							<li>
+								<time datetime={post.data.publishDate.toISOString()}>
+									{formatShortDate(post.data.publishDate)}
+								</time>
+								<a href={withBase(`/blog/${post.id}/`)}>{post.data.title}</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<section class="sitemap-section" aria-label="カテゴリとタグ">
+				<h2>カテゴリ・タグ</h2>
+				<ul>
+					{
+						categories.map((cat) => (
+							<li>
+								<a href={withBase(`/categories/${slugifyTerm(cat)}/`)}>
+									{cat}（{CATEGORY_META[cat].labelJa}）
+								</a>
+							</li>
+						))
+					}
+					{tags.map((tag) => (
+						<li>
+							<a href={withBase(`/tags/${slugifyTerm(tag)}/`)}>{tag}</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.sitemap-sections {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-10);
+	}
+
+	.sitemap-section h2 {
+		margin: 0 0 var(--space-4);
+		padding-bottom: var(--space-2);
+		border-bottom: 1px solid var(--border-strong);
+		font-family: var(--font-display);
+		font-size: var(--text-2xl);
+	}
+
+	.sitemap-section ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.sitemap-section li {
+		display: grid;
+		grid-template-columns: 6.5rem 1fr;
+		gap: var(--space-4);
+		align-items: baseline;
+		padding: var(--space-2) 0;
+		border-bottom: 1px solid var(--border-subtle);
+	}
+
+	.sitemap-section time {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--ink-muted);
+	}
+
+	.sitemap-section a {
+		text-decoration: none;
+		font-weight: 600;
+	}
+
+	.sitemap-section a:hover {
+		color: var(--accent-blue-hover);
+	}
+
+	@media (max-width: 720px) {
+		.sitemap-section li {
+			grid-template-columns: 1fr;
+			gap: var(--space-1);
+		}
+	}
+</style>

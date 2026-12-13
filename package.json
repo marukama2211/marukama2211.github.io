@@ -23,7 +23,8 @@
     "audit:css": "node scripts/audit-css-dup.mjs",
     "ci:check": "npm run build && npm run verify",
     "verify:all": "npm run sync:github && npm run build:base && npm run build && npm run verify",
-    "branch": "node scripts/git-branch.mjs"
+    "branch": "node scripts/git-branch.mjs",
+    "post": "node scripts/new-post.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
