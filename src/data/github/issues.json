@@ -1,10 +1,186 @@
 {
   "schemaVersion": 1,
   "status": "ok",
-  "fetchedAt": "2026-12-13T01:21:30.420Z",
-  "openCount": 9,
+  "fetchedAt": "2026-12-13T01:21:46.687Z",
+  "openCount": 17,
   "closedCount": 17,
   "items": [
+    {
+      "number": 51,
+      "title": "サイトマップページの用意(HTMLサイトマップ)",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/51",
+      "state": "open",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-13T01:21:41Z",
+      "updatedAt": "2026-12-13T01:21:41Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "## Summary - サイトマップページをちゃんと用意する ## Details - 現状は `sitemap-index.xml`(検索エンジン向け)のみ。人間が見る HTML サイトマップページ(`/sitemap/` 等)を実装 - 全ページ・カテゴリ・タグ・記事へのリンク一覧を Breadcrumbs/共通コンポーネント流のデザインで。フッターの Sitemap リンク先を差し替え"
+    },
+    {
+      "number": 50,
+      "title": "RSSフィードコピペページ",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/50",
+      "state": "open",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-13T01:21:39Z",
+      "updatedAt": "2026-12-13T01:21:39Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "## Summary - RSSフィードのコピペ用ページを用意する ## Details - `/rss.xml` の URL を提示し、ワンクリックでフィードURLをコピーできる UI を用意(フッターまたは community/about 内) - SVG アイコン使用(絵文字禁止)、クリップボード API は非同期で縮小なし"
+    },
+    {
+      "number": 49,
+      "title": "コミュニティ整備",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/49",
+      "state": "open",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-13T01:21:37Z",
+      "updatedAt": "2026-12-13T01:21:37Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "## Summary - コミュニティを整備する ## Details - Discussions のカテゴリ設計(質問/改善提案/作品紹介/誤字報告)とアナウンス投稿 - コミュニティガイドラインの設置。サイト側 community ページの導線・文言の整備"
+    },
+    {
+      "number": 48,
+      "title": "GitHubプロフの変更",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/48",
+      "state": "open",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-13T01:21:36Z",
+      "updatedAt": "2026-12-13T01:21:36Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "## Summary - GitHub プロフィールをサイトと整合させる ## Details - プロフィール文・リンク・アイコンをサイトのフレンチエディトリアル系ブランディングに揃える - リポジトリ外の作業(GitHub 設定 / profile README)。取り組み内容をこのイシューに記録する"
+    },
+    {
+      "number": 47,
+      "title": "プルダウンの固有スタイル化",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/47",
+      "state": "open",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-13T01:21:34Z",
+      "updatedAt": "2026-12-13T01:21:34Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "## Summary - プルダウン(select)を固有スタイル化する ## Details - blog/index のフィルタ等で使用する select をデザインシステム(tokens.css)に合わせカスタムスタイル化 - ネイティブ select の外観リセット + 独自矢印(SVG) + フォーカス/ホバー状態。Accessibility(キーボード操作)維持"
+    },
+    {
+      "number": 46,
+      "title": "固有レイアウト追加(カテゴリ判定、成果物専用ページ)",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/46",
+      "state": "open",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-13T01:21:32Z",
+      "updatedAt": "2026-12-13T01:21:32Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "## Summary - 固有レイアウトを追加する(カテゴリ判定、成果物専用ページ) ## Details - カテゴリごとにレイアウトを切り替える判定機構(content.config.ts のスキーマ拡張 or カテゴリ設定) - 成果物(Works)専用レイアウト。blog とは異なるヒーロー/メタ表示 - 関連: #24(固有ページ追加)、Works 追加イシュー"
+    },
+    {
+      "number": 45,
+      "title": "成果物ページ(Works)の追加",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/45",
+      "state": "open",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-13T01:21:30Z",
+      "updatedAt": "2026-12-13T01:21:30Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "## Summary - 成果物(Works)ページを追加する ## Details - `/works/` 一覧 + 成果物個別ページ。ArticleCard とは別の成果物カード表現 - 固有レイアウト(Issue: 固有レイアウト追加)と連動。ナビゲーションへの追加要否は別途判断"
+    },
+    {
+      "number": 44,
+      "title": "記事投稿手段の確立(Admin組み込み or GitHub側投稿ページ遷移)",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/44",
+      "state": "open",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-13T01:21:28Z",
+      "updatedAt": "2026-12-13T01:21:28Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "## Summary - 記事投稿手段を確立する: Admin組み込み または GitHub側投稿フローへの遷移追加 ## Details - 案A: サイト内 Admin(投稿エディタ)を組み込む — ゼロ認証・静的運用の制約(AGENTS.md)と要相談 - 案B: GitHub 側(new file /_issue/forms / Discussion からの変換)で投稿し、サイトからその…"
+    },
     {
       "number": 43,
       "title": "文体の検証",
