@@ -1,8 +1,68 @@
 {
   "schemaVersion": 1,
-  "status": "uninitialized",
-  "fetchedAt": null,
-  "totalCount": null,
-  "categories": [],
-  "items": []
+  "status": "ok",
+  "fetchedAt": "2026-12-13T00:03:35.247Z",
+  "totalCount": 1,
+  "categories": [
+    {
+      "name": "Announcements",
+      "slug": "announcements",
+      "description": "Updates from maintainers",
+      "isAnswerable": false
+    },
+    {
+      "name": "General",
+      "slug": "general",
+      "description": "Chat about anything and everything here",
+      "isAnswerable": false
+    },
+    {
+      "name": "Ideas",
+      "slug": "ideas",
+      "description": "Share ideas for new features",
+      "isAnswerable": false
+    },
+    {
+      "name": "Polls",
+      "slug": "polls",
+      "description": "Take a vote from the community",
+      "isAnswerable": false
+    },
+    {
+      "name": "Q&A",
+      "slug": "q-a",
+      "description": "Ask the community for help",
+      "isAnswerable": true
+    },
+    {
+      "name": "Show and tell",
+      "slug": "show-and-tell",
+      "description": "Show off something you've made",
+      "isAnswerable": false
+    }
+  ],
+  "items": [
+    {
+      "number": 31,
+      "title": "マルかまの会議へようこそ…",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/discussions/31",
+      "category": {
+        "name": "Announcements",
+        "slug": "announcements"
+      },
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-13T00:03:24Z",
+      "updatedAt": "2026-12-13T00:03:24Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "reactionGroups": [],
+      "bodyExcerpt": "👋 ようこそ！ ディスカッション機能は、コミュニティメンバー同士が交流できる場として活用しています。ぜひ以下の点にご活用ください。 疑問に思ったことを質問する。 アイデアを共有する。 他のコミュニティメンバーと交流する。 他の人を歓迎し、オープンマインドでいる。このコミュニティは、私たちみんなで一緒に築き上げていくものだということを忘れないでください💪。 まずは、自己紹介と、このコミュニティでどのような活動をしているかを、以下のコ…",
+      "latestComments": [],
+      "answered": false
+    }
+  ]
 }

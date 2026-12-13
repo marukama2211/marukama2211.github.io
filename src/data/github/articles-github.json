@@ -1,6 +1,19 @@
 {
   "schemaVersion": 1,
-  "status": "uninitialized",
-  "fetchedAt": null,
-  "byDiscussionNumber": {}
+  "status": "ok",
+  "fetchedAt": "2026-12-13T00:03:35.247Z",
+  "byDiscussionNumber": {
+    "31": {
+      "discussionNumber": 31,
+      "discussionUrl": "https://github.com/marukama2211/marukama2211.github.io/discussions/31",
+      "issueNumber": null,
+      "issueUrl": null,
+      "commentCount": 0,
+      "reactionCount": 0,
+      "reactionGroups": [],
+      "latestComments": [],
+      "discussionTitle": "マルかまの会議へようこそ…",
+      "updatedAt": "2026-12-13T00:03:24Z"
+    }
+  }
 }
