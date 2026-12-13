@@ -19,6 +19,8 @@
     "astro": "astro",
     "sync:github": "node scripts/sync-github.mjs",
     "verify": "node scripts/verify-dist.mjs",
+    "audit:contrast": "node scripts/audit-contrast.mjs",
+    "audit:css": "node scripts/audit-css-dup.mjs",
     "ci:check": "npm run build && npm run verify",
     "verify:all": "npm run sync:github && npm run build:base && npm run build && npm run verify",
     "branch": "node scripts/git-branch.mjs"

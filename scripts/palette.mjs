@@ -72,6 +72,20 @@ const COMMANDS = [
 		cmd: 'npm run build:base',
 		note: 'SITE_BASE=/test-repo/ でベースパス付きビルドを確認します',
 	},
+	{
+		key: '10',
+		script: 'audit:contrast',
+		label: 'WCAG コントラスト監査',
+		cmd: 'npm run audit:contrast',
+		note: 'tokens.css のトークンから実際の文字色/背景ペアのコントラスト比を検証します',
+	},
+	{
+		key: '11',
+		script: 'audit:css',
+		label: 'CSS 重複クラス監査',
+		cmd: 'npm run audit:css',
+		note: '.astro 複数ファイルで重複定義されたクラスセレクタを一覧表示します',
+	},
 ];
 
 function printPalette() {
@@ -103,7 +117,7 @@ if (args.includes('--list') || !input.isTTY) {
 
 const rl = createInterface({ input, output });
 try {
-	const answer = (await rl.question('実行する番号を入力してください (1-9, q): ')).trim().toLowerCase();
+	const answer = (await rl.question(`実行する番号を入力してください (1-${COMMANDS.length}, q): `)).trim().toLowerCase();
 	if (!answer || answer === 'q' || answer === 'quit' || answer === 'exit') {
 		process.exit(0);
 	}
