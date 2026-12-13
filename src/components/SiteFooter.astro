@@ -1,6 +1,6 @@
 ---
 import BrandMark from './BrandMark.astro';
-import { AUTHOR_CONFIG, GITHUB_CONFIG, SITE_CONFIG } from '../config/site';
+import { AUTHOR_CONFIG, SITE_CONFIG } from '../config/site';
 import { withBase } from '../lib/url';
 
 const currentYear = new Date().getFullYear();
@@ -10,7 +10,7 @@ const yearRange =
 		: `${SITE_CONFIG.copyrightStartYear}`;
 
 const publicationLinks = [
-	{ label: 'Articles', href: '/blog/' },
+	{ label: 'Archive', href: '/archive/' },
 	{ label: 'Tags', href: '/tags/' },
 	{ label: 'RSS Feed', href: '/rss.xml' },
 ];
@@ -24,15 +24,6 @@ const publicationLinks = [
 					<a href={withBase(link.href)}>{link.label}</a>
 				))
 			}
-			<a href={withBase('/community/')}>Community</a>
-			<a
-				href={GITHUB_CONFIG.discussionsUrl}
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				Discussions ↗
-			</a>
-			<a href={withBase('/about/')}>About</a>
 			<a href={withBase('/sitemap-index.xml')}>Sitemap</a>
 		</nav>
 
