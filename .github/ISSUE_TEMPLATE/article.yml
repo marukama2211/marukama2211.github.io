@@ -1,0 +1,48 @@
+name: 記事の投稿
+description: フォームに記入して送信すると、後続の自動化(Issue #44 Phase 2)が Markdown 記事を生成して公開します
+title: "[Article] "
+labels: ["article"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        記事投稿フォームです。リポジトリオーナーが `article` ラベルを確認したものが公開対象になります。
+        Markdown 記法が使えます。画像は Issue 作成後に添付してください。
+  - type: input
+    id: post_title
+    attributes:
+      label: 記事タイトル
+      placeholder: 例: Astro 7 の Content Collections を使った検索インデックス生成
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 概要（description / OGP・一覧用リード）
+      description: 1〜2 文で記事の要約を書いてください。
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: カテゴリ
+      options:
+        - Engineering
+        - Architecture
+        - Experiments
+        - Field Notes
+        - Reviews
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: タグ（カンマ区切り・任意）
+      placeholder: astro, ci, github-pages
+  - type: textarea
+    id: body
+    attributes:
+      label: 本文（Markdown）
+      description: 記事の本文を Markdown で記入してください。
+    validations:
+      required: true

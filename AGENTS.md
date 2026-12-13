@@ -19,6 +19,7 @@
   - `npm run verify` : `dist/` の必須ファイル・検索インデックス・リンク・秘密情報混入を検証
   - `npm run audit:contrast` : tokens.css ベースの文字色/背景ペアの WCAG コントラスト検証
   - `npm run audit:css` : `.astro` 複数ファイルで重複定義されたクラスセレクタのレポート（集約は Issue #40）
+  - `npm run post -- "タイトル" --category <c> --tags a,b` : 記事雛形（frontmatter 済み .md）を生成
   - `npm run sync:github` : `scripts/sync-github.mjs` で `src/data/github/*.json` を安全に更新
 - **PR前の一括検証（推奨）**:
   - `npm run verify:all` : `sync:github` → `build:base`（サブパス配信確認） → `build` → `verify` を一括実行し、全通過を確認してから PR を作成する
