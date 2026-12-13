@@ -18,8 +18,6 @@ const publicationLinks = [
 
 <footer class="site-footer" id="site-footer">
 	<div class="container site-footer__inner">
-		<p class="site-footer__tagline">{SITE_CONFIG.tagline}</p>
-
 		<nav class="site-footer__nav" aria-label="フッターナビゲーション">
 			{
 				publicationLinks.map((link) => (
@@ -38,10 +36,10 @@ const publicationLinks = [
 			<a href={withBase('/sitemap-index.xml')}>Sitemap</a>
 		</nav>
 
-		<div class="site-footer__brand">
-			<BrandMark size={56} class="site-footer__mark" />
-			<p class="site-footer__title">{SITE_CONFIG.editionTitle}</p>
-		</div>
+		<a class="site-footer__brand" href={withBase('/')} aria-label="ホーム最上部へ戻る">
+			<BrandMark size={72} class="site-footer__mark" />
+			<span class="site-footer__title">{SITE_CONFIG.name}</span>
+		</a>
 
 		<p class="site-footer__copy">
 			© {yearRange} {AUTHOR_CONFIG.name} ({AUTHOR_CONFIG.handle}) — Paris · Tokyo
@@ -63,14 +61,6 @@ const publicationLinks = [
 		align-items: center;
 		text-align: center;
 		gap: var(--space-6);
-	}
-
-	.site-footer__tagline {
-		margin: 0;
-		font-family: var(--font-serif);
-		font-size: var(--text-sm);
-		color: #c9cac6;
-		max-width: 52ch;
 	}
 
 	.site-footer__nav {
@@ -97,8 +87,9 @@ const publicationLinks = [
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: var(--space-3);
+		gap: var(--space-4);
 		margin-top: var(--space-2);
+		text-decoration: none;
 	}
 
 	.site-footer__mark {
@@ -106,13 +97,15 @@ const publicationLinks = [
 	}
 
 	.site-footer__title {
-		margin: 0;
 		font-family: var(--font-display);
-		font-style: italic;
-		font-size: 1.35rem;
+		font-size: 2rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		color: #c9a86a;
+	}
+
+	.site-footer__brand:hover .site-footer__title {
+		color: var(--accent-blue);
 	}
 
 	.site-footer__copy {
