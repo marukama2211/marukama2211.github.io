@@ -1,10 +1,32 @@
 {
   "schemaVersion": 1,
   "status": "ok",
-  "fetchedAt": "2026-12-13T01:47:14.549Z",
-  "openCount": 17,
+  "fetchedAt": "2026-12-13T01:50:47.265Z",
+  "openCount": 18,
   "closedCount": 17,
   "items": [
+    {
+      "number": 55,
+      "title": "ライセンスと編集方針の明示",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/55",
+      "state": "open",
+      "labels": [
+        {
+          "name": "documentation",
+          "color": "0075ca"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-13T01:50:44Z",
+      "updatedAt": "2026-12-13T01:50:44Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "## Summary - パブリッシャーサイトとして、発行物のライセンス(転載・引用条件)と編集方針(発行理念・執筆姿勢)が未定義 ## Details - ライセンス表記(CC BY 4.0 等の選定)をフッター © 行付近に 1 行追加し、詳細を About または専用ページに記載 - 編集方針(発行理念、検証可能な技術記録としての執筆姿勢、訂正ポリシー)を About に節として追加 - …"
+    },
     {
       "number": 44,
       "title": "記事投稿手段の確立(Admin組み込み or GitHub側投稿ページ遷移)",
@@ -22,10 +44,32 @@
         "url": "https://github.com/marukama2211"
       },
       "createdAt": "2026-12-13T01:21:28Z",
-      "updatedAt": "2026-12-13T01:47:06Z",
-      "commentCount": 1,
+      "updatedAt": "2026-12-13T01:50:42Z",
+      "commentCount": 2,
       "reactionCount": 0,
       "bodyExcerpt": "## Summary - 記事投稿手段を確立する: Admin組み込み または GitHub側投稿フローへの遷移追加 ## Details - 案A: サイト内 Admin(投稿エディタ)を組み込む — ゼロ認証・静的運用の制約(AGENTS.md)と要相談 - 案B: GitHub 側(new file /_issue/forms / Discussion からの変換)で投稿し、サイトからその…"
+    },
+    {
+      "number": 41,
+      "title": "画像の用意",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/41",
+      "state": "open",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-13T01:21:22Z",
+      "updatedAt": "2026-12-13T01:50:39Z",
+      "commentCount": 1,
+      "reactionCount": 0,
+      "bodyExcerpt": "## Summary - サイトで使用する画像アセットを用意する ## Details - 現状は SVG 生成グラフィック(HeroArtwork, BrandMark)のみ。記事カバー(`public/images/covers/`)と About のプロフ画像を整備 - 制約: テキスト絵文字は禁止、アイコン・装飾は必ず SVG。ラスタ画像は最適化して配置"
     },
     {
       "number": 19,
@@ -246,28 +290,6 @@
       "commentCount": 0,
       "reactionCount": 0,
       "bodyExcerpt": "## Summary - サイトにアニメーションを追加する ## Details - [ ] ロゴ(fleur-de-lis)の描画/ホバーアニメーション - [ ] ハンバーガーメニュー(開閉アイコンのモーフ、パネルのフェード/スライド) - [ ] ヒーロー(アートワークの要素のフェードイン、パララックス検討) - [ ] ローディング(初回表示の導入演出) - [ ] ページ遷移(Astr…"
-    },
-    {
-      "number": 41,
-      "title": "画像の用意",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/41",
-      "state": "open",
-      "labels": [
-        {
-          "name": "enhancement",
-          "color": "a2eeef"
-        }
-      ],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-13T01:21:22Z",
-      "updatedAt": "2026-12-13T01:21:22Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": "## Summary - サイトで使用する画像アセットを用意する ## Details - 現状は SVG 生成グラフィック(HeroArtwork, BrandMark)のみ。記事カバー(`public/images/covers/`)と About のプロフ画像を整備 - 制約: テキスト絵文字は禁止、アイコン・装飾は必ず SVG。ラスタ画像は最適化して配置"
     },
     {
       "number": 40,
