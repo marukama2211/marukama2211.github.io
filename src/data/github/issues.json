@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "status": "ok",
-  "fetchedAt": "2026-12-13T00:13:47.520Z",
-  "openCount": 20,
-  "closedCount": 2,
+  "fetchedAt": "2026-12-13T01:07:58.162Z",
+  "openCount": 17,
+  "closedCount": 5,
   "items": [
     {
       "number": 24,
@@ -60,23 +60,6 @@
       "commentCount": 0,
       "reactionCount": 0,
       "bodyExcerpt": "エージェントがastro設計を維持するよう明文化 - [ ] 設計 - [ ] 内容 - [ ] 確認"
-    },
-    {
-      "number": 3,
-      "title": "トップページの構造を作る",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/3",
-      "state": "open",
-      "labels": [],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-02T09:54:14Z",
-      "updatedAt": "2026-12-03T04:48:42Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": ""
     },
     {
       "number": 19,
@@ -311,42 +294,8 @@
         "url": "https://github.com/marukama2211"
       },
       "createdAt": "2026-12-02T10:25:44Z",
-      "updatedAt": "2026-12-02T10:25:48Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": ""
-    },
-    {
-      "number": 5,
-      "title": "Figmaでサイト全体のデザインを設計する",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/5",
-      "state": "open",
-      "labels": [],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-02T10:25:36Z",
-      "updatedAt": "2026-12-02T10:25:38Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": ""
-    },
-    {
-      "number": 4,
-      "title": "Blog一覧を作る",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/4",
-      "state": "open",
-      "labels": [],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-02T10:08:39Z",
-      "updatedAt": "2026-12-02T10:08:42Z",
-      "commentCount": 0,
+      "updatedAt": "2026-12-13T01:07:58Z",
+      "commentCount": 1,
       "reactionCount": 0,
       "bodyExcerpt": ""
     }
