@@ -134,7 +134,6 @@ export const CATEGORY_META: Record<
 export const NAV_LINKS = [
 	{ label: 'Home', href: '/', key: 'home' },
 	{ label: 'Articles', href: '/blog/', key: 'blog' },
-	{ label: 'Categories', href: '/categories/', key: 'categories' },
 	{ label: 'Community', href: '/community/', key: 'community' },
 	{ label: 'About', href: '/about/', key: 'about' },
 ] as const;
