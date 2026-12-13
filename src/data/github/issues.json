@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "status": "ok",
-  "fetchedAt": "2026-12-13T01:50:47.265Z",
-  "openCount": 18,
-  "closedCount": 17,
+  "fetchedAt": "2026-12-13T02:27:18.758Z",
+  "openCount": 14,
+  "closedCount": 21,
   "items": [
     {
       "number": 55,
@@ -94,50 +94,6 @@
       "bodyExcerpt": ""
     },
     {
-      "number": 51,
-      "title": "サイトマップページの用意(HTMLサイトマップ)",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/51",
-      "state": "open",
-      "labels": [
-        {
-          "name": "enhancement",
-          "color": "a2eeef"
-        }
-      ],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-13T01:21:41Z",
-      "updatedAt": "2026-12-13T01:21:41Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": "## Summary - サイトマップページをちゃんと用意する ## Details - 現状は `sitemap-index.xml`(検索エンジン向け)のみ。人間が見る HTML サイトマップページ(`/sitemap/` 等)を実装 - 全ページ・カテゴリ・タグ・記事へのリンク一覧を Breadcrumbs/共通コンポーネント流のデザインで。フッターの Sitemap リンク先を差し替え"
-    },
-    {
-      "number": 50,
-      "title": "RSSフィードコピペページ",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/50",
-      "state": "open",
-      "labels": [
-        {
-          "name": "enhancement",
-          "color": "a2eeef"
-        }
-      ],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-13T01:21:39Z",
-      "updatedAt": "2026-12-13T01:21:39Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": "## Summary - RSSフィードのコピペ用ページを用意する ## Details - `/rss.xml` の URL を提示し、ワンクリックでフィードURLをコピーできる UI を用意(フッターまたは community/about 内) - SVG アイコン使用(絵文字禁止)、クリップボード API は非同期で縮小なし"
-    },
-    {
       "number": 49,
       "title": "コミュニティ整備",
       "url": "https://github.com/marukama2211/marukama2211.github.io/issues/49",
@@ -180,28 +136,6 @@
       "commentCount": 0,
       "reactionCount": 0,
       "bodyExcerpt": "## Summary - GitHub プロフィールをサイトと整合させる ## Details - プロフィール文・リンク・アイコンをサイトのフレンチエディトリアル系ブランディングに揃える - リポジトリ外の作業(GitHub 設定 / profile README)。取り組み内容をこのイシューに記録する"
-    },
-    {
-      "number": 47,
-      "title": "プルダウンの固有スタイル化",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/47",
-      "state": "open",
-      "labels": [
-        {
-          "name": "enhancement",
-          "color": "a2eeef"
-        }
-      ],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-13T01:21:34Z",
-      "updatedAt": "2026-12-13T01:21:34Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": "## Summary - プルダウン(select)を固有スタイル化する ## Details - blog/index のフィルタ等で使用する select をデザインシステム(tokens.css)に合わせカスタムスタイル化 - ネイティブ select の外観リセット + 独自矢印(SVG) + フォーカス/ホバー状態。Accessibility(キーボード操作)維持"
     },
     {
       "number": 46,
@@ -290,28 +224,6 @@
       "commentCount": 0,
       "reactionCount": 0,
       "bodyExcerpt": "## Summary - サイトにアニメーションを追加する ## Details - [ ] ロゴ(fleur-de-lis)の描画/ホバーアニメーション - [ ] ハンバーガーメニュー(開閉アイコンのモーフ、パネルのフェード/スライド) - [ ] ヒーロー(アートワークの要素のフェードイン、パララックス検討) - [ ] ローディング(初回表示の導入演出) - [ ] ページ遷移(Astr…"
-    },
-    {
-      "number": 40,
-      "title": "共通スタイルの重複解消(ページ共通クラスの集約と同名異義クラスの改名)",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/40",
-      "state": "open",
-      "labels": [
-        {
-          "name": "enhancement",
-          "color": "a2eeef"
-        }
-      ],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-13T01:08:46Z",
-      "updatedAt": "2026-12-13T01:08:46Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": "## Summary - 2026-12-04 のAstro設計監査で、ページ共通クラスが複数ページにコピペ定義されていることを検出 ## Details - `.page-wrap`: 6ファイル定義(5件は `padding-top: var(--space-8)` 完全一致、about のみ max-width 追加) - `.page-head` + h1 + p: 5ページでほぼ同一。…"
     },
     {
       "number": 23,
