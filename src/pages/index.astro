@@ -118,19 +118,19 @@ const ghStats = getGitHubStats();
 		inset: 0;
 		background: linear-gradient(
 			180deg,
-			rgba(252, 251, 248, 0.55) 0%,
-			rgba(252, 251, 248, 0.25) 45%,
-			rgba(252, 251, 248, 0) 100%
+			rgba(255, 255, 255, 0.68) 0%,
+			rgba(255, 255, 255, 0.38) 45%,
+			rgba(255, 255, 255, 0) 100%
 		);
 	}
 
 	.hero__copy {
 		position: relative;
 		z-index: 1;
-		text-align: center;
+		text-align: left;
 		display: flex;
 		flex-direction: column;
-		align-items: center;
+		align-items: flex-start;
 	}
 
 	.hero__copy .eyebrow {
@@ -145,7 +145,7 @@ const ghStats = getGitHubStats();
 		font-weight: 600;
 		line-height: 1.08;
 		letter-spacing: 0.01em;
-		text-shadow: 0 1px 0 rgba(252, 251, 248, 0.8);
+		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
 	}
 
 	.hero__lead {
@@ -154,13 +154,12 @@ const ghStats = getGitHubStats();
 		font-size: var(--text-lg);
 		color: var(--ink-primary);
 		max-width: 46ch;
-		text-shadow: 0 1px 0 rgba(252, 251, 248, 0.8);
+		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
 	}
 
 	.hero__actions {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: center;
 		gap: var(--space-3);
 	}
 
@@ -330,7 +329,34 @@ const ghStats = getGitHubStats();
 	.community-band p {
 		margin: 0;
 		font-size: var(--text-sm);
-		color: var(--ink-secondary);
+		color: #c9cac6;
+	}
+
+	.community-band h2 {
+		color: #fcfbf8;
+	}
+
+	.community-band .btn--primary {
+		border-color: #fcfbf8;
+		background: #fcfbf8;
+		color: var(--ink-primary);
+	}
+
+	.community-band .btn--primary:hover {
+		border-color: var(--accent-blue);
+		background: var(--accent-blue);
+		color: #101113;
+	}
+
+	.community-band .btn {
+		border-color: rgba(255, 255, 255, 0.55);
+		color: #fcfbf8;
+	}
+
+	.community-band .btn:hover {
+		border-color: var(--accent-blue);
+		background: rgba(143, 176, 201, 0.14);
+		color: var(--accent-blue);
 	}
 
 	.community-band__actions {
