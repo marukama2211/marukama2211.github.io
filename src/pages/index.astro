@@ -23,28 +23,27 @@ const ghStats = getGitHubStats();
 
 <BaseLayout description={SITE_CONFIG.description} activeNav="home">
 	<section class="hero">
-		<div class="container hero__grid">
-			<div class="hero__copy">
-				<p class="eyebrow">Paris — Tokyo · Technical Publication</p>
-				<h1>{SITE_CONFIG.editionTitle}</h1>
-				<p class="hero__lead">{SITE_CONFIG.tagline}</p>
-				<p class="hero__sub">{SITE_CONFIG.description}</p>
-				<div class="hero__actions">
-					<a class="btn btn--primary" href={withBase('/blog/')}>記事を読む</a>
-					<a class="btn" href={withBase('/about/')}>このサイトについて</a>
-				</div>
-				<p class="hero__note">
-					{allPosts.length} articles ·
-					<a href={GITHUB_CONFIG.repoUrl} target="_blank" rel="noopener noreferrer">
-						{GITHUB_CONFIG.fullName} ↗</a
-					>
-					で公開
-				</p>
-			</div>
-			<div class="hero__figure">
-				<HeroArtwork />
+		<HeroArtwork />
+		<div class="hero__scrim" aria-hidden="true"></div>
+		<div class="container hero__copy">
+			<p class="eyebrow">Paris — Tokyo · Technical Publication</p>
+			<h1>{SITE_CONFIG.editionTitle}</h1>
+			<p class="hero__lead">{SITE_CONFIG.tagline}</p>
+			<div class="hero__actions">
+				<a class="btn btn--primary" href={withBase('/blog/')}>記事を読む</a>
+				<a class="btn" href={withBase('/about/')}>このサイトについて</a>
 			</div>
 		</div>
+	</section>
+
+	<section class="section container hero__meta">
+		<p>
+			{allPosts.length} articles — {SITE_CONFIG.description}
+			<a href={GITHUB_CONFIG.repoUrl} target="_blank" rel="noopener noreferrer">
+				{GITHUB_CONFIG.fullName} ↗</a
+			>
+			で公開しています。
+		</p>
 	</section>
 
 	<section class="section container" aria-labelledby="latest-heading">
@@ -106,15 +105,37 @@ const ghStats = getGitHubStats();
 
 <style>
 	.hero {
+		position: relative;
+		min-height: clamp(26rem, 62vh, 40rem);
+		display: flex;
+		align-items: center;
+		overflow: hidden;
 		border-bottom: 1px solid var(--border-subtle);
 	}
 
-	.hero__grid {
-		display: grid;
-		grid-template-columns: 1.15fr 1fr;
-		gap: clamp(2rem, 5vw, 4rem);
+	.hero__scrim {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			180deg,
+			rgba(252, 251, 248, 0.55) 0%,
+			rgba(252, 251, 248, 0.25) 45%,
+			rgba(252, 251, 248, 0) 100%
+		);
+	}
+
+	.hero__copy {
+		position: relative;
+		z-index: 1;
+		text-align: center;
+		display: flex;
+		flex-direction: column;
 		align-items: center;
-		padding-block: clamp(2.5rem, 5vw, 4.5rem);
+	}
+
+	.hero__copy .eyebrow {
+		background: color-mix(in srgb, var(--bg-page) 72%, transparent);
+		padding: 0.35rem 0.9rem;
 	}
 
 	.hero__copy h1 {
@@ -124,49 +145,43 @@ const ghStats = getGitHubStats();
 		font-weight: 600;
 		line-height: 1.08;
 		letter-spacing: 0.01em;
+		text-shadow: 0 1px 0 rgba(252, 251, 248, 0.8);
 	}
 
 	.hero__lead {
-		margin: 0 0 var(--space-3);
+		margin: 0 0 var(--space-8);
 		font-family: var(--font-serif);
 		font-size: var(--text-lg);
 		color: var(--ink-primary);
-	}
-
-	.hero__sub {
-		margin: 0 0 var(--space-8);
-		max-width: 52ch;
-		font-size: var(--text-sm);
-		color: var(--ink-secondary);
+		max-width: 46ch;
+		text-shadow: 0 1px 0 rgba(252, 251, 248, 0.8);
 	}
 
 	.hero__actions {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: var(--space-3);
 	}
 
-	.hero__note {
-		margin: var(--space-6) 0 0;
-		font-size: var(--text-xs);
-		letter-spacing: 0.08em;
-		color: var(--ink-muted);
+	.hero__meta {
+		padding-top: var(--space-8);
 	}
 
-	.hero__note a {
+	.hero__meta p {
+		margin: 0;
+		font-size: var(--text-sm);
+		color: var(--ink-secondary);
+		max-width: 72ch;
+	}
+
+	.hero__meta a {
 		color: var(--accent-gold-hover);
 		text-decoration: none;
 	}
 
-	.hero__note a:hover {
+	.hero__meta a:hover {
 		color: var(--accent-blue-hover);
-	}
-
-	.hero__figure {
-		border: 1px solid var(--border-subtle);
-		background: var(--bg-surface-1);
-		padding: clamp(0.5rem, 1.5vw, 1rem);
-		box-shadow: var(--shadow-card);
 	}
 
 	.section {
@@ -325,8 +340,8 @@ const ghStats = getGitHubStats();
 	}
 
 	@media (max-width: 900px) {
-		.hero__grid {
-			grid-template-columns: 1fr;
+		.hero {
+			min-height: clamp(22rem, 52vh, 30rem);
 		}
 
 		.index-item {
