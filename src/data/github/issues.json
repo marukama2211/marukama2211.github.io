@@ -1,10 +1,54 @@
 {
   "schemaVersion": 1,
   "status": "ok",
-  "fetchedAt": "2026-12-13T01:21:46.687Z",
+  "fetchedAt": "2026-12-13T01:47:14.549Z",
   "openCount": 17,
   "closedCount": 17,
   "items": [
+    {
+      "number": 44,
+      "title": "記事投稿手段の確立(Admin組み込み or GitHub側投稿ページ遷移)",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/44",
+      "state": "open",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-13T01:21:28Z",
+      "updatedAt": "2026-12-13T01:47:06Z",
+      "commentCount": 1,
+      "reactionCount": 0,
+      "bodyExcerpt": "## Summary - 記事投稿手段を確立する: Admin組み込み または GitHub側投稿フローへの遷移追加 ## Details - 案A: サイト内 Admin(投稿エディタ)を組み込む — ゼロ認証・静的運用の制約(AGENTS.md)と要相談 - 案B: GitHub 側(new file /_issue/forms / Discussion からの変換)で投稿し、サイトからその…"
+    },
+    {
+      "number": 19,
+      "title": "本番公開前の最終調整を行う",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/19",
+      "state": "open",
+      "labels": [
+        {
+          "name": "status: in-progress",
+          "color": "FBCA04"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:28:01Z",
+      "updatedAt": "2026-12-13T01:24:42Z",
+      "commentCount": 1,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
     {
       "number": 51,
       "title": "サイトマップページの用意(HTMLサイトマップ)",
@@ -160,28 +204,6 @@
       "bodyExcerpt": "## Summary - 成果物(Works)ページを追加する ## Details - `/works/` 一覧 + 成果物個別ページ。ArticleCard とは別の成果物カード表現 - 固有レイアウト(Issue: 固有レイアウト追加)と連動。ナビゲーションへの追加要否は別途判断"
     },
     {
-      "number": 44,
-      "title": "記事投稿手段の確立(Admin組み込み or GitHub側投稿ページ遷移)",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/44",
-      "state": "open",
-      "labels": [
-        {
-          "name": "enhancement",
-          "color": "a2eeef"
-        }
-      ],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-13T01:21:28Z",
-      "updatedAt": "2026-12-13T01:21:28Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": "## Summary - 記事投稿手段を確立する: Admin組み込み または GitHub側投稿フローへの遷移追加 ## Details - 案A: サイト内 Admin(投稿エディタ)を組み込む — ゼロ認証・静的運用の制約(AGENTS.md)と要相談 - 案B: GitHub 側(new file /_issue/forms / Discussion からの変換)で投稿し、サイトからその…"
-    },
-    {
       "number": 43,
       "title": "文体の検証",
       "url": "https://github.com/marukama2211/marukama2211.github.io/issues/43",
@@ -290,28 +312,6 @@
       "commentCount": 1,
       "reactionCount": 0,
       "bodyExcerpt": "AGENTS.md にある定型確認や作業手順を見直し、スクリプトやツールで安全に省力化できる項目を検討する。 ## 検討候補 - 作業開始時にブランチ、作業ツリー、`main` との差分、開発サーバーの状態をまとめて表示する - 引き継ぎ時に Git 履歴、ブランチ差分、利用可能な場合は関連PRの情報をまとめて表示する - 必要に応じて `ai-work` の開始・終了手順をスクリプト化する。未…"
-    },
-    {
-      "number": 19,
-      "title": "本番公開前の最終調整を行う",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/19",
-      "state": "open",
-      "labels": [
-        {
-          "name": "status: in-progress",
-          "color": "FBCA04"
-        }
-      ],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-02T10:28:01Z",
-      "updatedAt": "2026-12-13T01:08:41Z",
-      "commentCount": 1,
-      "reactionCount": 0,
-      "bodyExcerpt": ""
     },
     {
       "number": 18,
