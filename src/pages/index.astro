@@ -94,7 +94,11 @@ const ghStats = getGitHubStats();
 				<p>質問・改善提案・誤字の報告は Discussions と Issues で受け付けています。登録は不要です。</p>
 			</div>
 			<div class="community-band__actions">
-				<a class="btn btn--primary" href={withBase('/community/')}>Community</a>
+				<a
+					class="btn btn--primary"
+					href={withBase('/community/')}
+					style="border-color:#ffffff;background:#ffffff;color:#17181a;"
+				>Community</a>
 				<a class="btn" href={GITHUB_CONFIG.discussionsUrl} target="_blank" rel="noopener noreferrer">
 					Discussions ↗
 				</a>
@@ -336,16 +340,10 @@ const ghStats = getGitHubStats();
 		color: #fcfbf8;
 	}
 
-	.community-band .btn--primary {
-		border-color: #fcfbf8;
-		background: #fcfbf8;
-		color: #17181a;
-	}
-
 	.community-band .btn--primary:hover {
-		border-color: var(--accent-blue);
-		background: var(--accent-blue);
-		color: #101113;
+		border-color: var(--accent-blue) !important;
+		background: var(--accent-blue) !important;
+		color: #101113 !important;
 	}
 
 	.community-band .btn {
