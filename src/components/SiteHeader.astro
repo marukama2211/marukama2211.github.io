@@ -49,10 +49,14 @@ const { activeNav } = Astro.props;
 
 			<details class="mobile-menu">
 				<summary class="mobile-menu__trigger" aria-label="メニューを開く">
-					<svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
-						<line x1="4" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="1.6"></line>
-						<line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="1.6"></line>
-						<line x1="4" y1="17" x2="20" y2="17" stroke="currentColor" stroke-width="1.6"></line>
+					<svg class="mobile-menu__icon mobile-menu__icon--open" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+						<line x1="4" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="1.4"></line>
+						<line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="1.4"></line>
+						<line x1="4" y1="17" x2="20" y2="17" stroke="currentColor" stroke-width="1.4"></line>
+					</svg>
+					<svg class="mobile-menu__icon mobile-menu__icon--close" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+						<line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="1.4"></line>
+						<line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="1.4"></line>
 					</svg>
 				</summary>
 				<nav class="mobile-menu__panel" aria-label="モバイルナビゲーション">
@@ -80,6 +84,22 @@ const { activeNav } = Astro.props;
 		</div>
 	</div>
 </header>
+
+<script is:inline>
+	(() => {
+		const menu = document.querySelector('.mobile-menu');
+		if (!menu) return;
+		menu.addEventListener('toggle', () => {
+			document.body.style.overflow = menu.open ? 'hidden' : '';
+		});
+		menu.querySelectorAll('.mobile-menu__link').forEach((link) => {
+			link.addEventListener('click', () => {
+				menu.open = false;
+				document.body.style.overflow = '';
+			});
+		});
+	})();
+</script>
 
 <style>
 	.site-header {
@@ -201,13 +221,16 @@ const { activeNav } = Astro.props;
 	}
 
 	.mobile-menu__trigger {
+		position: relative;
+		z-index: 2;
 		list-style: none;
 		display: grid;
 		place-items: center;
-		width: 2.4rem;
-		height: 2.4rem;
+		width: 2.5rem;
+		height: 2.5rem;
 		padding: 0;
-		border: 1px solid var(--border-strong);
+		border: 0;
+		background: transparent;
 		color: var(--ink-primary);
 		cursor: pointer;
 	}
@@ -216,38 +239,60 @@ const { activeNav } = Astro.props;
 		display: none;
 	}
 
+	.mobile-menu:not([open]) .mobile-menu__icon--close {
+		display: none;
+	}
+
+	.mobile-menu[open] .mobile-menu__icon--open {
+		display: none;
+	}
+
 	.mobile-menu__panel {
-		position: absolute;
-		left: 50%;
-		transform: translateX(-50%);
-		top: calc(100% + 0.5rem);
-		width: min(18rem, calc(100vw - 2rem));
-		padding: var(--space-3);
-		border: 1px solid var(--border-strong);
-		border-top: 2px solid var(--accent-gold);
-		background: var(--bg-surface-1);
-		box-shadow: var(--shadow-card);
+		position: fixed;
+		inset: 0;
+		z-index: 1;
+		padding: calc(var(--header-height) + var(--space-10)) var(--space-6) var(--space-10);
+		background: var(--bg-page);
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 0.15rem;
+		justify-content: center;
+		gap: var(--space-6);
+		overflow-y: auto;
+	}
+
+	.mobile-menu__panel::before {
+		content: '';
+		position: absolute;
+		top: var(--header-height);
+		left: 50%;
+		transform: translateX(-50%);
+		width: 3rem;
+		height: 1px;
+		background: var(--accent-gold);
 	}
 
 	.mobile-menu__link {
-		width: 100%;
 		text-align: center;
-		padding: 0.65rem 0.75rem;
-		font-size: 0.82rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--ink-secondary);
+		padding: var(--space-2) var(--space-4);
+		font-family: var(--font-display);
+		font-size: 1.3rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		color: var(--ink-primary);
 		text-decoration: none;
 	}
 
 	.mobile-menu__link:hover,
 	.mobile-menu__link.is-active {
-		background: var(--accent-blue-tint);
 		color: var(--accent-blue-hover);
+	}
+
+	.mobile-menu__link.is-active {
+		text-decoration: underline;
+		text-decoration-color: var(--accent-gold);
+		text-underline-offset: 0.5em;
+		text-decoration-thickness: 1px;
 	}
 
 	@media (max-width: 920px) {
