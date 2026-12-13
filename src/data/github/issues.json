@@ -1,10 +1,76 @@
 {
   "schemaVersion": 1,
   "status": "ok",
-  "fetchedAt": "2026-12-13T01:08:55.806Z",
-  "openCount": 6,
+  "fetchedAt": "2026-12-13T01:21:30.420Z",
+  "openCount": 9,
   "closedCount": 17,
   "items": [
+    {
+      "number": 43,
+      "title": "文体の検証",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/43",
+      "state": "open",
+      "labels": [
+        {
+          "name": "documentation",
+          "color": "0075ca"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-13T01:21:26Z",
+      "updatedAt": "2026-12-13T01:21:26Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "## Summary - 全ページ・記事の文体を検証し統一する ## Details - 記事5本と固定ページの文体(です・ます / だ・である、カタカナ語の表記ゆれ、句読点)を棚卸し - 検証後にスタイルガイドとして AGENTS.md か別ドキュメントに明文化 - label: documentation"
+    },
+    {
+      "number": 42,
+      "title": "アニメーションの追加(ロゴ/ハンバーガー/ヒーロー/ローディング/ページ遷移)",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/42",
+      "state": "open",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-13T01:21:24Z",
+      "updatedAt": "2026-12-13T01:21:24Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "## Summary - サイトにアニメーションを追加する ## Details - [ ] ロゴ(fleur-de-lis)の描画/ホバーアニメーション - [ ] ハンバーガーメニュー(開閉アイコンのモーフ、パネルのフェード/スライド) - [ ] ヒーロー(アートワークの要素のフェードイン、パララックス検討) - [ ] ローディング(初回表示の導入演出) - [ ] ページ遷移(Astr…"
+    },
+    {
+      "number": 41,
+      "title": "画像の用意",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/41",
+      "state": "open",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-13T01:21:22Z",
+      "updatedAt": "2026-12-13T01:21:22Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "## Summary - サイトで使用する画像アセットを用意する ## Details - 現状は SVG 生成グラフィック(HeroArtwork, BrandMark)のみ。記事カバー(`public/images/covers/`)と About のプロフ画像を整備 - 制約: テキスト絵文字は禁止、アイコン・装飾は必ず SVG。ラスタ画像は最適化して配置"
+    },
     {
       "number": 40,
       "title": "共通スタイルの重複解消(ページ共通クラスの集約と同名異義クラスの改名)",
