@@ -264,7 +264,7 @@ const articleJsonLd = {
 			const btn = document.createElement('button');
 			btn.type = 'button';
 			btn.className = 'code-copy-btn';
-			btn.textContent = 'コピー';
+			btn.textContent = 'Copy';
 			btn.setAttribute('aria-label', 'コードをクリップボードにコピー');
 
 			const status = document.createElement('span');
@@ -275,14 +275,14 @@ const articleJsonLd = {
 				const codeText = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
 				try {
 					await navigator.clipboard.writeText(codeText);
-					btn.textContent = 'コピーしました';
+					btn.textContent = 'Copied';
 					status.textContent = 'コードをクリップボードにコピーしました';
 					setTimeout(() => {
-						btn.textContent = 'コピー';
+						btn.textContent = 'Copy';
 						status.textContent = '';
 					}, 2000);
 				} catch {
-					btn.textContent = 'コピー失敗';
+					btn.textContent = 'Copy failed';
 					status.textContent = 'コピーに失敗しました';
 				}
 			});
