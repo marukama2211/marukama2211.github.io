@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "status": "ok",
-  "fetchedAt": "2026-12-13T01:08:45.349Z",
-  "openCount": 5,
+  "fetchedAt": "2026-12-13T01:08:55.806Z",
+  "openCount": 6,
   "closedCount": 17,
   "items": [
     {
-      "number": 18,
-      "title": "サイト全体の表示・リンクを確認する",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/18",
+      "number": 40,
+      "title": "共通スタイルの重複解消(ページ共通クラスの集約と同名異義クラスの改名)",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/40",
       "state": "open",
       "labels": [
         {
-          "name": "status: in-progress",
-          "color": "FBCA04"
+          "name": "enhancement",
+          "color": "a2eeef"
         }
       ],
       "author": {
@@ -21,28 +21,11 @@
         "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
         "url": "https://github.com/marukama2211"
       },
-      "createdAt": "2026-12-02T10:27:52Z",
-      "updatedAt": "2026-12-13T01:08:38Z",
-      "commentCount": 1,
-      "reactionCount": 0,
-      "bodyExcerpt": ""
-    },
-    {
-      "number": 24,
-      "title": "固有ページ追加",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/24",
-      "state": "open",
-      "labels": [],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-04T15:26:41Z",
-      "updatedAt": "2026-12-04T15:26:41Z",
+      "createdAt": "2026-12-13T01:08:46Z",
+      "updatedAt": "2026-12-13T01:08:46Z",
       "commentCount": 0,
       "reactionCount": 0,
-      "bodyExcerpt": "特集等、メニュー無し、生成メソッドも分離"
+      "bodyExcerpt": "## Summary - 2026-12-04 のAstro設計監査で、ページ共通クラスが複数ページにコピペ定義されていることを検出 ## Details - `.page-wrap`: 6ファイル定義(5件は `padding-top: var(--space-8)` 完全一致、about のみ max-width 追加) - `.page-head` + h1 + p: 5ページでほぼ同一。…"
     },
     {
       "number": 23,
@@ -87,6 +70,45 @@
       "commentCount": 1,
       "reactionCount": 0,
       "bodyExcerpt": ""
+    },
+    {
+      "number": 18,
+      "title": "サイト全体の表示・リンクを確認する",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/18",
+      "state": "open",
+      "labels": [
+        {
+          "name": "status: in-progress",
+          "color": "FBCA04"
+        }
+      ],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-02T10:27:52Z",
+      "updatedAt": "2026-12-13T01:08:38Z",
+      "commentCount": 1,
+      "reactionCount": 0,
+      "bodyExcerpt": ""
+    },
+    {
+      "number": 24,
+      "title": "固有ページ追加",
+      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/24",
+      "state": "open",
+      "labels": [],
+      "author": {
+        "login": "marukama2211",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
+        "url": "https://github.com/marukama2211"
+      },
+      "createdAt": "2026-12-04T15:26:41Z",
+      "updatedAt": "2026-12-04T15:26:41Z",
+      "commentCount": 0,
+      "reactionCount": 0,
+      "bodyExcerpt": "特集等、メニュー無し、生成メソッドも分離"
     },
     {
       "number": 15,
