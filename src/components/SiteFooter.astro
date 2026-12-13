@@ -18,6 +18,15 @@ const publicationLinks = [
 
 <footer class="site-footer" id="site-footer">
 	<div class="container site-footer__inner">
+		<a class="site-footer__brand" href={withBase('/')} aria-label="ホーム最上部へ戻る">
+			<BrandMark size={46} />
+			<span class="site-footer__title">{SITE_CONFIG.name}</span>
+		</a>
+
+		<p class="site-footer__copy">
+			© {yearRange} {AUTHOR_CONFIG.name} ({AUTHOR_CONFIG.handle}) — Paris · Tokyo
+		</p>
+
 		<nav class="site-footer__nav" aria-label="フッターナビゲーション">
 			{
 				publicationLinks.map((link) => (
@@ -35,15 +44,6 @@ const publicationLinks = [
 			<a href={withBase('/about/')}>About</a>
 			<a href={withBase('/sitemap-index.xml')}>Sitemap</a>
 		</nav>
-
-		<a class="site-footer__brand" href={withBase('/')} aria-label="ホーム最上部へ戻る">
-			<BrandMark size={72} class="site-footer__mark" />
-			<span class="site-footer__title">{SITE_CONFIG.name}</span>
-		</a>
-
-		<p class="site-footer__copy">
-			© {yearRange} {AUTHOR_CONFIG.name} ({AUTHOR_CONFIG.handle}) — Paris · Tokyo
-		</p>
 	</div>
 </footer>
 
@@ -68,6 +68,7 @@ const publicationLinks = [
 		flex-wrap: wrap;
 		justify-content: center;
 		gap: var(--space-2) var(--space-5);
+		margin-top: var(--space-4);
 	}
 
 	.site-footer__nav a {
@@ -85,14 +86,11 @@ const publicationLinks = [
 
 	.site-footer__brand {
 		display: flex;
-		flex-direction: column;
+		flex-direction: row;
 		align-items: center;
 		gap: var(--space-4);
 		margin-top: var(--space-2);
 		text-decoration: none;
-	}
-
-	.site-footer__mark {
 		color: #fcfbf8;
 	}
 

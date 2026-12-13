@@ -102,7 +102,7 @@ select {
 	align-items: center;
 	gap: var(--space-2);
 	margin: 0;
-	color: var(--accent-gold);
+	color: var(--accent-gold-hover);
 	font-family: var(--font-sans);
 	font-size: 0.7rem;
 	font-weight: 600;
