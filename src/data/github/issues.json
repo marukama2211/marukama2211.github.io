@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "status": "ok",
-  "fetchedAt": "2026-12-13T01:07:58.162Z",
-  "openCount": 17,
-  "closedCount": 5,
+  "fetchedAt": "2026-12-13T01:08:15.890Z",
+  "openCount": 12,
+  "closedCount": 10,
   "items": [
     {
       "number": 24,
@@ -184,7 +184,7 @@
       "number": 12,
       "title": "Blog記事ページを実装する",
       "url": "https://github.com/marukama2211/marukama2211.github.io/issues/12",
-      "state": "open",
+      "state": "closed",
       "labels": [],
       "author": {
         "login": "marukama2211",
@@ -192,8 +192,8 @@
         "url": "https://github.com/marukama2211"
       },
       "createdAt": "2026-12-02T10:26:38Z",
-      "updatedAt": "2026-12-02T10:26:41Z",
-      "commentCount": 0,
+      "updatedAt": "2026-12-13T01:08:15Z",
+      "commentCount": 1,
       "reactionCount": 0,
       "bodyExcerpt": ""
     },
@@ -201,7 +201,7 @@
       "number": 11,
       "title": "固定ページを実装する",
       "url": "https://github.com/marukama2211/marukama2211.github.io/issues/11",
-      "state": "open",
+      "state": "closed",
       "labels": [],
       "author": {
         "login": "marukama2211",
@@ -209,92 +209,7 @@
         "url": "https://github.com/marukama2211"
       },
       "createdAt": "2026-12-02T10:26:29Z",
-      "updatedAt": "2026-12-02T10:26:33Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": ""
-    },
-    {
-      "number": 10,
-      "title": "トップページをFigmaデザインに合わせて実装する",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/10",
-      "state": "open",
-      "labels": [],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-02T10:26:21Z",
-      "updatedAt": "2026-12-02T10:26:24Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": ""
-    },
-    {
-      "number": 9,
-      "title": "共通レイアウトとナビゲーションを実装する",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/9",
-      "state": "open",
-      "labels": [],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-02T10:26:14Z",
-      "updatedAt": "2026-12-02T10:26:17Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": ""
-    },
-    {
-      "number": 8,
-      "title": "FigmaでBlog記事ページのデザインを完成させる",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/8",
-      "state": "open",
-      "labels": [],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-02T10:26:00Z",
-      "updatedAt": "2026-12-02T10:26:03Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": ""
-    },
-    {
-      "number": 7,
-      "title": "Figmaで固定ページのデザインを完成させる",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/7",
-      "state": "open",
-      "labels": [],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-02T10:25:53Z",
-      "updatedAt": "2026-12-02T10:25:55Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": ""
-    },
-    {
-      "number": 6,
-      "title": "Figmaでトップページのデザインを完成させる",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/6",
-      "state": "open",
-      "labels": [],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-02T10:25:44Z",
-      "updatedAt": "2026-12-13T01:07:58Z",
+      "updatedAt": "2026-12-13T01:08:12Z",
       "commentCount": 1,
       "reactionCount": 0,
       "bodyExcerpt": ""
