@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "status": "ok",
-  "fetchedAt": "2026-12-13T01:08:15.890Z",
-  "openCount": 12,
-  "closedCount": 10,
+  "fetchedAt": "2026-12-13T01:08:26.941Z",
+  "openCount": 7,
+  "closedCount": 15,
   "items": [
     {
       "number": 24,
@@ -43,7 +43,7 @@
       "number": 20,
       "title": "astro使用ルール",
       "url": "https://github.com/marukama2211/marukama2211.github.io/issues/20",
-      "state": "open",
+      "state": "closed",
       "labels": [
         {
           "name": "documentation",
@@ -56,8 +56,8 @@
         "url": "https://github.com/marukama2211"
       },
       "createdAt": "2026-12-03T05:18:20Z",
-      "updatedAt": "2026-12-03T05:18:20Z",
-      "commentCount": 0,
+      "updatedAt": "2026-12-13T01:08:27Z",
+      "commentCount": 1,
       "reactionCount": 0,
       "bodyExcerpt": "エージェントがastro設計を維持するよう明文化 - [ ] 設計 - [ ] 内容 - [ ] 確認"
     },
@@ -99,7 +99,7 @@
       "number": 17,
       "title": "404ページを作成する",
       "url": "https://github.com/marukama2211/marukama2211.github.io/issues/17",
-      "state": "open",
+      "state": "closed",
       "labels": [],
       "author": {
         "login": "marukama2211",
@@ -107,25 +107,8 @@
         "url": "https://github.com/marukama2211"
       },
       "createdAt": "2026-12-02T10:27:45Z",
-      "updatedAt": "2026-12-02T10:27:47Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": ""
-    },
-    {
-      "number": 16,
-      "title": "SEOとOGPを設定する",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/16",
-      "state": "open",
-      "labels": [],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-02T10:27:36Z",
-      "updatedAt": "2026-12-02T10:27:38Z",
-      "commentCount": 0,
+      "updatedAt": "2026-12-13T01:08:25Z",
+      "commentCount": 1,
       "reactionCount": 0,
       "bodyExcerpt": ""
     },
@@ -143,74 +126,6 @@
       "createdAt": "2026-12-02T10:27:05Z",
       "updatedAt": "2026-12-02T10:27:08Z",
       "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": ""
-    },
-    {
-      "number": 14,
-      "title": "Blog記事のFrontmatterと投稿ルールを整える",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/14",
-      "state": "open",
-      "labels": [],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-02T10:26:54Z",
-      "updatedAt": "2026-12-02T10:26:57Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": ""
-    },
-    {
-      "number": 13,
-      "title": "Blog投稿用のMarkdown構成を整える",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/13",
-      "state": "open",
-      "labels": [],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-02T10:26:46Z",
-      "updatedAt": "2026-12-02T10:26:48Z",
-      "commentCount": 0,
-      "reactionCount": 0,
-      "bodyExcerpt": ""
-    },
-    {
-      "number": 12,
-      "title": "Blog記事ページを実装する",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/12",
-      "state": "closed",
-      "labels": [],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-02T10:26:38Z",
-      "updatedAt": "2026-12-13T01:08:15Z",
-      "commentCount": 1,
-      "reactionCount": 0,
-      "bodyExcerpt": ""
-    },
-    {
-      "number": 11,
-      "title": "固定ページを実装する",
-      "url": "https://github.com/marukama2211/marukama2211.github.io/issues/11",
-      "state": "closed",
-      "labels": [],
-      "author": {
-        "login": "marukama2211",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/137642670?v=4",
-        "url": "https://github.com/marukama2211"
-      },
-      "createdAt": "2026-12-02T10:26:29Z",
-      "updatedAt": "2026-12-13T01:08:12Z",
-      "commentCount": 1,
       "reactionCount": 0,
       "bodyExcerpt": ""
     }
