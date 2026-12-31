@@ -1,36 +1,23 @@
 {
-  "name": "marukama2211.github.io",
+  "name": "kinetic-archive",
   "type": "module",
   "version": "1.0.0",
-  "description": "GitHub連携型テクニカルパブリッシャーサイト（Astro + TypeScript + GitHub Pages）",
+  "description": "KINETIC ARCHIVE — Publisher & Works (Vite + Preact SPA)",
   "engines": {
     "node": ">=22.0.0"
   },
   "scripts": {
-    "palette": "node scripts/palette.mjs",
-    "help": "node scripts/palette.mjs --list",
-    "dev": "astro dev",
-    "dev:stop": "astro dev stop",
-    "check": "astro check",
-    "build": "astro check && astro build",
-    "build:only": "astro build",
-    "build:base": "SITE_BASE=/test-repo/ astro build",
-    "preview": "astro preview",
-    "astro": "astro",
-    "sync:github": "node scripts/sync-github.mjs",
-    "verify": "node scripts/verify-dist.mjs",
-    "audit:contrast": "node scripts/audit-contrast.mjs",
-    "audit:css": "node scripts/audit-css-dup.mjs",
-    "ci:check": "npm run build && npm run verify",
-    "verify:all": "npm run sync:github && npm run build:base && npm run build && npm run verify",
-    "branch": "node scripts/git-branch.mjs",
-    "post": "node scripts/new-post.mjs"
+    "dev": "vite --port 3000 --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --port 3000 --host 0.0.0.0",
+    "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@astrojs/rss": "^4.0.20",
-    "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.1",
-    "typescript": "^5.7.3"
+    "@preact/preset-vite": "^2.10.6",
+    "@tailwindcss/vite": "^4.3.5",
+    "preact": "^11.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.7.3",
+    "vite": "^8.4.6"
   }
 }

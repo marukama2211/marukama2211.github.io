@@ -1,14 +1,14 @@
 {
-  "name": "marukama Technical Publisher",
-  "short_name": "marukama",
-  "description": "設計・実装・実験の記録を編む、GitHub連携型テクニカルパブリッシャー",
-  "start_url": "/",
+  "name": "MaruKama — Publisher & Works",
+  "short_name": "MaruKama",
+  "description": "ノイズを削ぎ落とし、本質的な構造と美意識を深く記録するデジタル・パブリッシャー＆アーカイブ",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#a5834b",
+  "background_color": "#F9F9F8",
+  "theme_color": "#111111",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "./favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }

@@ -1,42 +1,40 @@
 # AGENTS.md
 
 ## プロジェクト概要
-- **サイト名**: marukama Technical Publisher
+- **サイト名**: MaruKama — Publisher & Works
 - **公開 URL**: https://marukama2211.github.io/
 - **リポジトリ**: https://github.com/marukama2211/marukama2211.github.io
-- **技術構成**: Astro 7 + TypeScript (`strict`) + CSS (`tokens.css` / `global.css`) + Markdown Content Collections (`glob()` / `astro/zod`) + GitHub Pages / Actions
+- **技術構成**: Vite 8 + Preact 11 + TypeScript (`strict`) + Tailwind CSS v4 (`@tailwindcss/vite`) + GitHub Pages / Actions
 
-## エージェント向けコマンド運用ガイド
-作業の開始前・編集後・PR作成前には、以下の npm コマンドをそのまま使用してください。
+## 開発・検証コマンド
+編集後・PR 作成前には以下のコマンドで型・テスト・ビルドを確認してください。
 
-- **コマンド一覧確認**: `npm run help`（非対話環境でも一覧のみ表示） / 対話実行は `npm run palette`
-- **ブランチ確認・切替**:
-  - `npm run branch -- --list` : 現在のブランチ・ローカル/リモートブランチ一覧を確認
-  - `npm run branch -- <branch-name>` : 既存ブランチへ切替（未作成なら新規作成して切替）。`--from-main` で `main` 基点作成
-- **個別検証**:
-  - `npm run check` : `astro check` で型・テンプレート構文を検証
-  - `npm run build` : `astro check && astro build` 実行
-  - `npm run verify` : `dist/` の必須ファイル・検索インデックス・リンク・秘密情報混入を検証
-  - `npm run audit:contrast` : tokens.css ベースの文字色/背景ペアの WCAG コントラスト検証
-  - `npm run audit:css` : `.astro` 複数ファイルで重複定義されたクラスセレクタのレポート（集約は Issue #40）
-  - `npm run post -- "タイトル" --category <c> --tags a,b` : 記事雛形（frontmatter 済み .md）を生成
-  - `npm run sync:github` : `scripts/sync-github.mjs` で `src/data/github/*.json` を安全に更新
-- **PR前の一括検証（推奨）**:
-  - `npm run verify:all` : `sync:github` → `build:base`（サブパス配信確認） → `build` → `verify` を一括実行し、全通過を確認してから PR を作成する
+- **依存インストール**: `npm ci`
+- **開発サーバー起動**: `npm run dev`（`0.0.0.0:3000`）
+- **型チェック**: `npm run lint`（`tsc --noEmit`）
+- **本番ビルド**: `npm run build`（`vite build`、`dist/` 出力）
+- **サブパス配信確認**: `VITE_BASE_PATH=/test-repo/ npm run build`
+- **単体テスト**:
+  - `npx --yes tsx --test src/lib/app-logic.test.ts src/lib/sacred-geometry.test.ts src/lib/marukama-logo.test.ts`
 
-## 厳守ルール
-- **main への直接プッシュ禁止**: 変更は必ず `npm run branch -- <feature-branch>` 等で作業ブランチを切ってから Pull Request 経由で行う。
-- **変更1件につき新規 PR**: 同一箇所の再修正・追調整でも既存 PR への追加ではなく、直前の PR の head ブランチを起点に積み上げた新規ブランチ + 新規 PR を作成する。
-- **ゼロ認証・静的運用**: 独自のログイン・DB・コメント投稿APIを作らない。コミュニティ操作はすべて GitHub Discussions / Issues へ委譲する。
-- **秘密情報非露出**: `GITHUB_TOKEN` や PAT をソース・設定・`dist/` に絶対に含めない。
-- **同期の安全性**: `scripts/sync-github.mjs` は外部テキストをサニタイズし、API失敗やレート制限時も既存の正常な JSON を破壊しない。
-- **Astro 7 規約**:
-  - `src/fetch.ts` は Astro 7 の予約ファイル名のため作成しない。
-  - Content Collections は `src/content.config.ts` に `glob()` ローダーと `astro/zod` で定義する。
-  - カスタムフォントは `astro.config.mjs` の `fonts` と `astro:assets` の `<Font />` を使用する。
-  - 依存関係を変更した場合は `package-lock.json` を `package.json` と同期させる（`withastro/action@v6` が参照するため）。
+## アーキテクチャ・運用ルール
+- **ブランチ運用**: `main` への直接プッシュは避け、作業ブランチを作成して Pull Request 経由で変更を反映する。
+- **ゼロ認証・静的 SPA**: 独自のログイン・DB・バックエンド API は構築しない。すべての機能はクライアント側で完結させ、GitHub Pages でそのまま静的配信できる構成を維持する。
+- **秘密情報非露出**: API キーやトークン、認証情報をソースコード・設定ファイル・`dist/` に一切含めない。
+- **ハッシュルーティングと 404 フォールバック**: ルート解決は `src/lib/router.ts`（`#/`、`#/index`、`#/about`、`#/article/<id>`）に集約する。GitHub Pages 用の `public/.nojekyll` と `public/404.html` を削除しない。
+- **単一データソース**: 記事一覧、テレメトリデータ、連絡先メールアドレス（`CONTACT_EMAIL`）は `src/data/articles.ts` で一元管理する。
+- **テーマトークンの一貫性**: 5 テーマ（`default` / `dark-luxury` / `editorial-serif` / `data-terminal` / `craft-minimal`）は `src/lib/themes.ts` で管理する。テーマを追加・変更する場合は `bodyClass`、`headerClass`、`drawerClass`、`drawerDividerClass`、`footerClass`、`toastClass`、`progressBarClass` を漏れなく定義する。
+- **依存関係の同期**: `package.json` を変更した場合は必ず `package-lock.json` を同期させる（`.github/workflows/deploy.yml` の `npm ci` が参照するため）。
+- **純粋ロジックの分離とテスト**: ルーティング・フィルタ・幾何学計算・ロゴメトリクスなどの純粋ロジックは `src/lib/` に置き、`node:test` のテストで回帰を防ぐ。
 
-## デザイン・CSS 規約
-- **絵文字禁止**: テキストに絵文字を使わない。アイコン・装飾・プレースホルダー画像はすべて SVG で作成する。
-- **SVG アイコンの色付けは currentColor 継承**: 親要素に `color` を置いて継承させる。親コンポーネントのスコープ CSS で子コンポーネント内部の要素を class 指定してスタイルしない（スコープ属性が付かず一致しないため）。
-- **文字色はトークンから選び WCAG AA を満たす**: 通常文字 4.5:1 / 大文字・UI 3:1。金の小文字には `--accent-gold-hover`、青の文字には `--accent-blue-hover` を使う（`--accent-gold` / `--accent-blue` は白背景上の文字には不十分）。編集後は `npm run audit:contrast` で確認する。
+## デザイン・UI 規約
+- **絵文字・外部画像サービス禁止**: テキストや UI に絵文字を使わない。また Unsplash 等の外部画像 URL を使用せず、アートワーク・アイコン・ロゴはすべてインライン SVG（`src/components/art/` など）で作成する。
+- **ブランドロゴ規約**: `src/lib/marukama-logo.ts` / `src/components/MaruKamaLogo.tsx` の `MaruKama` ロゴは完全オリジナルの微斜体（-10°）・モノクロ（`currentColor` 継承）設計であり、既存他社ブランドのロゴ形状を模倣・参照しない。「マルカーマ」の読みを示す独自記号（マル長音）の造形とテスト整合性を維持する。
+- **SVG の配色継承**: UI アイコンやロゴの色付けは `currentColor` を継承させ、親要素のテキストカラーとテーマ切替に追従させる。
+- **レスポンシブ設計**: デスクトップ（`md:` / 768px 以上）はインラインナビゲーション、モバイル（768px 未満）は開閉式ドロワーメニューとする。`320px` 幅でも横スクロールやヘッダー見切れが発生しないこと、モバイルのタップ領域が 44px 以上であることを維持する。
+- **アクセシビリティとモーション**: 全テーマで WCAG AA 基準（通常文字 4.5:1 / UI 3:1）のコントラスト、`:focus-visible` フォーカスリング、キーボード操作（`Escape` でのドロワー閉鎖等）、および `prefers-reduced-motion` を尊重する。
+- **スタイリング**: Tailwind CSS v4（`src/index.css` の `@import "tailwindcss";` および `@theme` 変数）を使用し、不要なインラインスタイルや別 CSS ファイルを増やさない。
+
+## CI / デプロイ規約
+- `.github/workflows/deploy.yml` が `npm ci` → `npm run lint` → `npm run build` → `dist/` 必須ファイル確認（`index.html` / `.nojekyll` / `404.html`）を実行し、`main` へのプッシュまたは `workflow_dispatch` 時に GitHub Pages へ自動デプロイする。
+- `vite.config.ts` の `base: process.env.VITE_BASE_PATH || './'` はルート配信・サブパス配信の両対応に必要なため維持する。

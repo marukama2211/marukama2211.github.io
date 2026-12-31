@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://marukama2211.github.io/sitemap-index.xml

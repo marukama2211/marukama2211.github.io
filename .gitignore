@@ -6,3 +6,4 @@ dist/
 .env
 .env.*
 src/data/github/*.tmp
+.playwright-cli/
