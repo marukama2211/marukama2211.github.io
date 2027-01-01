@@ -9,6 +9,7 @@ import {
   type RouteState,
 } from './lib/router';
 import { resolveThemeForRoute } from './lib/themes';
+import { applySeoToDocument, buildSeoMetadata } from './lib/seo';
 import { GlobalHeader } from './components/GlobalHeader';
 import { GlobalFooter } from './components/GlobalFooter';
 import { Toast } from './components/Toast';
@@ -78,16 +79,10 @@ export function App() {
   }, [theme]);
 
   useEffect(() => {
-    if (activeArticle) {
-      document.title = `${activeArticle.title} — MaruKama`;
-    } else if (route.view === 'index') {
-      document.title = 'Index — MaruKama';
-    } else if (route.view === 'about') {
-      document.title = 'Editorial Policy — MaruKama';
-    } else {
-      document.title = 'MaruKama — Publisher & Works';
-    }
-  }, [route, activeArticle]);
+    const runtimeBase = `${window.location.origin}${window.location.pathname}`;
+    const seoMeta = buildSeoMetadata(route, ARTICLES, runtimeBase);
+    applySeoToDocument(seoMeta);
+  }, [route]);
 
   useEffect(() => {
     if (route.view !== 'article') {

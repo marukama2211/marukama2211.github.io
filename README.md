@@ -30,7 +30,9 @@ Vite 8 + Preact 11 + TypeScript + Tailwind CSS v4 で構築された、静的配
 │   ├── 404.html                        # SPA ルートフォールバック
 │   ├── favicon.svg                     # SVG ファビコン
 │   ├── manifest.webmanifest            # Web App Manifest
-│   └── robots.txt
+│   ├── og-card.png                     # OGP / Twitter 共有カード（1200x630）
+│   ├── robots.txt                      # クローラー制御＆サイトマップ参照
+│   └── sitemap.xml                     # XML サイトマップ
 ├── src/
 │   ├── components/
 │   │   ├── art/                        # インタラクティブ幾何学 SVG アート（5 作品 + 共通ラッパー）
@@ -48,6 +50,8 @@ Vite 8 + Preact 11 + TypeScript + Tailwind CSS v4 で構築された、静的配
 │   │   ├── router.ts                   # ハッシュルーター＆次記事解決
 │   │   ├── sacred-geometry.ts          # SVG アート用幾何学計算ロジック
 │   │   ├── sacred-geometry.test.ts     # 幾何学計算の単体テスト
+│   │   ├── seo.ts                      # 非営利 SEO メタ情報・Schema.org JSON-LD 同期
+│   │   ├── seo.test.ts                 # SEO・構造化データの単体テスト
 │   │   └── themes.ts                   # 5 テーマの配色・ドロワー・ヘッダー/フッタートークン
 │   ├── views/
 │   │   ├── articles/                   # 各記事専用ビュー（Optics / Macro / Data / Craft）
@@ -89,7 +93,7 @@ npm run dev
 ルーティング・テーマ・ロゴ幾何学・SVG 計算の純粋ロジックは `node:test` で検証できます。
 
 ```sh
-npx --yes tsx --test src/lib/app-logic.test.ts src/lib/sacred-geometry.test.ts src/lib/marukama-logo.test.ts
+npx --yes tsx --test src/lib/app-logic.test.ts src/lib/sacred-geometry.test.ts src/lib/marukama-logo.test.ts src/lib/seo.test.ts
 ```
 
 ### サブパス配信ビルドの確認

@@ -3,17 +3,56 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KINETIC ARCHIVE — Publisher &amp; Works</title>
+    <title>MaruKama（マルカーマ）— 非営利デジタル・パブリッシャー＆作品アーカイブ</title>
     <meta
       name="description"
-      content="ノイズを削ぎ落とした静謐なトップ・一覧ページから、記事ごとに専用のアートディレクションと高密度UIへ切り替わるデジタル・パブリッシャー＆ポートフォリオ。"
+      content="広告や営利トラッキングを排した非営利の独立デジタル・パブリッシャー＆アーカイブ。光学設計、マクロ経済、計算インフラ、音響造形の論考とインタラクティブ幾何学アートを静謐な読書体験で公開しています。"
     />
-    <meta property="og:title" content="KINETIC ARCHIVE — Publisher &amp; Works" />
+    <meta name="author" content="MaruKama" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#FAFAFA" />
+    <link rel="canonical" href="https://marukama2211.github.io/" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MaruKama" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:url" content="https://marukama2211.github.io/" />
+    <meta
+      property="og:title"
+      content="MaruKama（マルカーマ）— 非営利デジタル・パブリッシャー＆作品アーカイブ"
+    />
     <meta
       property="og:description"
-      content="ノイズを削ぎ落とした静謐なトップ・一覧ページから、記事ごとに専用のアートディレクションと高密度UIへ切り替わるデジタル・パブリッシャー＆ポートフォリオ。"
+      content="広告や営利トラッキングを排した非営利の独立デジタル・パブリッシャー＆アーカイブ。光学設計、マクロ経済、計算インフラ、音響造形の論考とインタラクティブ幾何学アートを静謐な読書体験で公開しています。"
     />
-    <meta name="keywords" content="portfolio, publisher, editorial, minimal, spa" />
+    <meta property="og:image" content="https://marukama2211.github.io/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="MaruKama — 非営利デジタル・パブリッシャー＆作品アーカイブのソーシャル共有カード"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="MaruKama（マルカーマ）— 非営利デジタル・パブリッシャー＆作品アーカイブ"
+    />
+    <meta
+      name="twitter:description"
+      content="広告や営利トラッキングを排した非営利の独立デジタル・パブリッシャー＆アーカイブ。光学設計、マクロ経済、計算インフラ、音響造形の論考とインタラクティブ幾何学アートを静謐な読書体験で公開しています。"
+    />
+    <meta name="twitter:image" content="https://marukama2211.github.io/og-card.png" />
+    <meta
+      name="twitter:image:alt"
+      content="MaruKama — 非営利デジタル・パブリッシャー＆作品アーカイブのソーシャル共有カード"
+    />
+
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,9 +61,102 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Schema.org Structured Data (Non-Profit Independent Publisher) -->
+    <script id="marukama-jsonld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://marukama2211.github.io/#organization",
+            "name": "MaruKama",
+            "alternateName": ["マルカーマ", "MaruKāma"],
+            "url": "https://marukama2211.github.io/",
+            "email": "mailto:hiromuhakuba@gmail.com",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://marukama2211.github.io/favicon.svg"
+            },
+            "description": "広告・営利目的のトラッキングを行わず、プロダクト設計・マクロ経済・計算インフラ・音響造形の記録を無償公開する非営利の独立デジタル・パブリッシャー。"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://marukama2211.github.io/#website",
+            "name": "MaruKama（マルカーマ）— 非営利デジタル・パブリッシャー＆作品アーカイブ",
+            "alternateName": ["マルカーマ", "MaruKāma"],
+            "url": "https://marukama2211.github.io/",
+            "description": "広告や営利トラッキングを排した非営利の独立デジタル・パブリッシャー＆アーカイブ。光学設計、マクロ経済、計算インフラ、音響造形の論考とインタラクティブ幾何学アートを静謐な読書体験で公開しています。",
+            "inLanguage": "ja",
+            "isAccessibleForFree": true,
+            "publisher": {
+              "@id": "https://marukama2211.github.io/#organization"
+            }
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://marukama2211.github.io/#webpage",
+            "name": "MaruKama（マルカーマ）— 非営利デジタル・パブリッシャー＆作品アーカイブ",
+            "description": "広告や営利トラッキングを排した非営利の独立デジタル・パブリッシャー＆アーカイブ。光学設計、マクロ経済、計算インフラ、音響造形の論考とインタラクティブ幾何学アートを静謐な読書体験で公開しています。",
+            "url": "https://marukama2211.github.io/",
+            "inLanguage": "ja",
+            "isAccessibleForFree": true,
+            "isPartOf": {
+              "@id": "https://marukama2211.github.io/#website"
+            },
+            "mainEntity": {
+              "@type": "ItemList",
+              "name": "MaruKama 公開モノグラフ一覧",
+              "numberOfItems": 4,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "光と影の境界を刻む：中判デジタルバック設計思想",
+                  "url": "https://marukama2211.github.io/#/article/optics-medium-format"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "ポストグローバル期の産業政策と資本配分の再設計",
+                  "url": "https://marukama2211.github.io/#/article/sovereign-debt-architecture"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "次世代データセンター電力網のリアルタイム需給解析",
+                  "url": "https://marukama2211.github.io/#/article/compute-grid-telemetry"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 4,
+                  "name": "生活空間に溶け込む音響機器の引き算の造形",
+                  "url": "https://marukama2211.github.io/#/article/minimal-acoustics-craft"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-paper text-ink font-sans selection:bg-ink selection:text-paper transition-colors duration-500">
     <div id="app"></div>
+    <noscript>
+      <main style="max-width:720px;margin:48px auto;padding:0 24px;font-family:sans-serif;line-height:1.8;color:#111;">
+        <h1>MaruKama（マルカーマ）— 非営利デジタル・パブリッシャー＆作品アーカイブ</h1>
+        <p>
+          広告や営利目的のトラッキングを行わず、プロダクト設計・マクロ経済・計算インフラストラクチャ・音響造形に関する論考と幾何学図版を無償公開する非営利の独立デジタル・パブリッシャーです。
+        </p>
+        <h2>公開モノグラフ一覧</h2>
+        <ul>
+          <li>光と影の境界を刻む：中判デジタルバック設計思想（PRODUCT / OPTICS）</li>
+          <li>ポストグローバル期の産業政策と資本配分の再設計（ESSAY / MACROECONOMICS）</li>
+          <li>次世代データセンター電力網のリアルタイム需給解析（RESEARCH / DATA）</li>
+          <li>生活空間に溶け込む音響機器の引き算の造形（INDUSTRIAL DESIGN）</li>
+        </ul>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

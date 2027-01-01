@@ -15,7 +15,7 @@
 - **本番ビルド**: `npm run build`（`vite build`、`dist/` 出力）
 - **サブパス配信確認**: `VITE_BASE_PATH=/test-repo/ npm run build`
 - **単体テスト**:
-  - `npx --yes tsx --test src/lib/app-logic.test.ts src/lib/sacred-geometry.test.ts src/lib/marukama-logo.test.ts`
+  - `npx --yes tsx --test src/lib/app-logic.test.ts src/lib/sacred-geometry.test.ts src/lib/marukama-logo.test.ts src/lib/seo.test.ts`
 
 ## アーキテクチャ・運用ルール
 - **ブランチ運用**: `main` への直接プッシュは避け、作業ブランチを作成して Pull Request 経由で変更を反映する。
@@ -36,5 +36,6 @@
 - **スタイリング**: Tailwind CSS v4（`src/index.css` の `@import "tailwindcss";` および `@theme` 変数）を使用し、不要なインラインスタイルや別 CSS ファイルを増やさない。
 
 ## CI / デプロイ規約
-- `.github/workflows/deploy.yml` が `npm ci` → `npm run lint` → `npm run build` → `dist/` 必須ファイル確認（`index.html` / `.nojekyll` / `404.html`）を実行し、`main` へのプッシュまたは `workflow_dispatch` 時に GitHub Pages へ自動デプロイする。
+- `.github/workflows/deploy.yml` が `npm ci` → `npm run lint` → `npm run build` → `dist/` 必須ファイル確認（`index.html` / `.nojekyll` / `404.html` / `robots.txt` / `sitemap.xml` / `og-card.png`）を実行し、`main` へのプッシュまたは `workflow_dispatch` 時に GitHub Pages へ自動デプロイする。
+- **非営利 SEO 規約**: `src/lib/seo.ts` および `index.html` では `isAccessibleForFree: true` を維持し、商用 `Offer` / `Product` スキーマや広告・営利トラッキングタグを追加しない。
 - `vite.config.ts` の `base: process.env.VITE_BASE_PATH || './'` はルート配信・サブパス配信の両対応に必要なため維持する。
