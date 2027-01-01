@@ -20,55 +20,88 @@ Vite 8 + Preact 11 + TypeScript + Tailwind CSS v4 で構築された、静的配
 
 ## ディレクトリ構成
 
+<!-- TREE:START -->
 ```text
 .
 ├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── article.yml
+│   │   ├── bug_report.yml
+│   │   ├── config.yml
+│   │   └── feature_request.yml
 │   └── workflows/
-│       └── deploy.yml                  # GitHub Actions ビルド・型チェック・GitHub Pages デプロイ
+│       ├── deploy.yml
+│       └── update-readme-tree.yml
 ├── public/
-│   ├── .nojekyll                       # GitHub Pages の Jekyll 処理無効化
-│   ├── 404.html                        # SPA ルートフォールバック
-│   ├── favicon.svg                     # SVG ファビコン
-│   ├── manifest.webmanifest            # Web App Manifest
-│   ├── og-card.png                     # OGP / Twitter 共有カード（1200x630）
-│   ├── robots.txt                      # クローラー制御＆サイトマップ参照
-│   └── sitemap.xml                     # XML サイトマップ
+│   ├── .nojekyll
+│   ├── 404.html
+│   ├── favicon.svg
+│   ├── manifest.webmanifest
+│   ├── og-card.png
+│   ├── robots.txt
+│   └── sitemap.xml
+├── scripts/
+│   ├── audit-contrast.mjs
+│   ├── audit-css-dup.mjs
+│   ├── git-branch.mjs
+│   ├── new-post.mjs
+│   ├── palette.mjs
+│   ├── sync-github.mjs
+│   ├── update-readme-tree.mjs
+│   ├── update-readme-tree.test.mjs
+│   └── verify-dist.mjs
 ├── src/
 │   ├── components/
-│   │   ├── art/                        # インタラクティブ幾何学 SVG アート（5 作品 + 共通ラッパー）
-│   │   ├── GlobalFooter.tsx            # フッター＆連絡先コピー導線
-│   │   ├── GlobalHeader.tsx            # デスクトップナビ＆モバイルドロワー＆読了バー
-│   │   ├── MaruKamaLogo.tsx            # オリジナル SVG ワードマーク
-│   │   └── Toast.tsx                   # コピー完了通知トースト
+│   │   ├── art/
+│   │   │   ├── CraftAcousticHarmonyArt.tsx
+│   │   │   ├── GeometricArtwork.tsx
+│   │   │   ├── MacroIdealCityArt.tsx
+│   │   │   ├── OpticsCameraObscuraArt.tsx
+│   │   │   ├── OpticsLeafShutterArt.tsx
+│   │   │   └── TelemetryPolyhedronArt.tsx
+│   │   ├── GlobalFooter.tsx
+│   │   ├── GlobalHeader.tsx
+│   │   ├── MaruKamaLogo.tsx
+│   │   └── Toast.tsx
 │   ├── data/
-│   │   └── articles.ts                 # 記事メタデータ・テレメトリデータ・連絡先メールアドレス
+│   │   └── articles.ts
 │   ├── lib/
-│   │   ├── app-logic.test.ts           # ルーター・フィルタ・テーマ・連絡先の単体テスト
-│   │   ├── catalog.ts                  # カテゴリフィルタ・テレメトリ取得ロジック
-│   │   ├── marukama-logo.ts            # ロゴの幾何学メトリクス・パス定義
-│   │   ├── marukama-logo.test.ts       # ロゴメトリクス・位置整合性の単体テスト
-│   │   ├── router.ts                   # ハッシュルーター＆次記事解決
-│   │   ├── sacred-geometry.ts          # SVG アート用幾何学計算ロジック
-│   │   ├── sacred-geometry.test.ts     # 幾何学計算の単体テスト
-│   │   ├── seo.ts                      # 非営利 SEO メタ情報・Schema.org JSON-LD 同期
-│   │   ├── seo.test.ts                 # SEO・構造化データの単体テスト
-│   │   └── themes.ts                   # 5 テーマの配色・ドロワー・ヘッダー/フッタートークン
+│   │   ├── app-logic.test.ts
+│   │   ├── catalog.ts
+│   │   ├── marukama-logo.test.ts
+│   │   ├── marukama-logo.ts
+│   │   ├── router.ts
+│   │   ├── sacred-geometry.test.ts
+│   │   ├── sacred-geometry.ts
+│   │   ├── seo.test.ts
+│   │   ├── seo.ts
+│   │   └── themes.ts
 │   ├── views/
-│   │   ├── articles/                   # 各記事専用ビュー（Optics / Macro / Data / Craft）
-│   │   ├── AboutView.tsx               # Editorial Policy ページ
-│   │   ├── ArticleView.tsx             # 記事ルーター＆前後導線
-│   │   ├── HomeView.tsx                # トップページ（Overview）
-│   │   └── IndexView.tsx               # 作品一覧＆カテゴリ絞り込み
-│   ├── App.tsx                         # ルートコンポーネント
-│   ├── index.css                       # Tailwind CSS v4・デザイントークン・ベーススタイル
-│   └── main.tsx                        # Preact エントリポイント
-├── AGENTS.md                           # AI エージェント・開発者向けの規約
-├── index.html                          # HTML エントリポイント＆メタ情報
-├── package.json
+│   │   ├── articles/
+│   │   │   ├── CraftMinimalArticleView.tsx
+│   │   │   ├── DataTerminalArticleView.tsx
+│   │   │   ├── MacroEssayArticleView.tsx
+│   │   │   └── OpticsArticleView.tsx
+│   │   ├── AboutView.tsx
+│   │   ├── ArticleView.tsx
+│   │   ├── HomeView.tsx
+│   │   └── IndexView.tsx
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── .gitignore
+├── AGENTS.md
+├── bun.lock
+├── index.html
+├── LICENSE
+├── metadata.json
 ├── package-lock.json
+├── package.json
+├── README.md
 ├── tsconfig.json
 └── vite.config.ts
 ```
+<!-- TREE:END -->
 
 ---
 
@@ -87,6 +120,8 @@ npm run dev
 | `npm run lint` | `tsc --noEmit` による TypeScript 型チェック |
 | `npm run build` | Vite 本番ビルドを実行（`dist/` へ出力） |
 | `npm run preview` | ビルド済み `dist/` をローカルプレビュー（ポート 3000） |
+| `npm run docs:tree` | `README.md` のディレクトリ構成を現在のファイル構造から自動更新 |
+| `npm run docs:tree:check` | `README.md` のディレクトリ構成が最新かを検証 |
 
 ### 単体テストの実行
 

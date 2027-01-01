@@ -14,8 +14,9 @@
 - **型チェック**: `npm run lint`（`tsc --noEmit`）
 - **本番ビルド**: `npm run build`（`vite build`、`dist/` 出力）
 - **サブパス配信確認**: `VITE_BASE_PATH=/test-repo/ npm run build`
+- **README ツリー自動更新 / 検証**: `npm run docs:tree` / `npm run docs:tree:check`
 - **単体テスト**:
-  - `npx --yes tsx --test src/lib/app-logic.test.ts src/lib/sacred-geometry.test.ts src/lib/marukama-logo.test.ts src/lib/seo.test.ts`
+  - `npx --yes tsx --test src/lib/app-logic.test.ts src/lib/sacred-geometry.test.ts src/lib/marukama-logo.test.ts src/lib/seo.test.ts scripts/update-readme-tree.test.mjs`
 
 ## アーキテクチャ・運用ルール
 - **ブランチ運用**: `main` への直接プッシュは避け、作業ブランチを作成して Pull Request 経由で変更を反映する。

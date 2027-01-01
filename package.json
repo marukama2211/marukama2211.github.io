@@ -10,7 +10,9 @@
     "dev": "vite --port 3000 --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --port 3000 --host 0.0.0.0",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "docs:tree": "node scripts/update-readme-tree.mjs",
+    "docs:tree:check": "node scripts/update-readme-tree.mjs --check"
   },
   "dependencies": {
     "@preact/preset-vite": "^2.10.6",
